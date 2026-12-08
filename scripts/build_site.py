@@ -21,8 +21,8 @@ SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 # The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
-STATUS = "In progress · 11 of 36 pages, through Simeon the Just"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r"}
+STATUS = "In progress · 13 of 36 pages, through Hillel and the elders of Beteira"
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r", 30: "6v", 31: "7r"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
@@ -101,7 +101,7 @@ BYLINES = f"""<p class="meta">Hebrew based on the <a href="{escape(WIKI)}">Wikis
 
 
 def render_section(rows, filename, heading, extent, page_starts, changes, *,
-                   previous_page=None, next_page=None, continued_folio=None):
+                   previous_page=None, next_page=None, continued_folio=None, printed_heading=None):
     blocks, notes, marked = [], [], set()
     for line, row in enumerate(rows, 1):
         key = row["id"]
@@ -149,13 +149,16 @@ def render_section(rows, filename, heading, extent, page_starts, changes, *,
             f' <a class="scanlink" data-scan-img="scans/seq-{continued_folio:03}.png" '
             f'href="{escape(SCAN_URL + str(continued_folio))}">f. {FOLIOS[continued_folio]} (continued)</a>'
         )
+    source_heading = (
+        f'<h2 lang="he" dir="rtl">{escape(printed_heading)}</h2>' if printed_heading else ""
+    )
     write_page(filename, f"{heading} · {TITLE}", f"""<header class="chapter">
 <nav class="crumb"><span><a href="index.html">Contents</a></span><span class="pn">{navigation}</span></nav>
 <h1>{escape(heading)}</h1>
 <p class="meta">Vienna 1854, ff. {extent}{continued}</p>
 </header>
 <main>
-{chr(10).join(blocks)}
+{source_heading}{chr(10).join(blocks)}
 </main>
 <footer id="notes">
 <h2>Text and reference notes</h2>
@@ -209,7 +212,12 @@ def main():
         row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
         for row in oral if "pageStart" in row
     }
-    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral
+    tannaim = json.loads((data / "batch-10.json").read_text(encoding="utf-8-sig"))
+    tannaim_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in tannaim if "pageStart" in row
+    }
+    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral + tannaim
     ids = [row["id"] for row in rows]
     if not rows or len(set(ids)) != len(rows):
         raise ValueError("The pilot must have nonempty, uniquely identified rows.")
@@ -229,6 +237,7 @@ def main():
     copyfile(data / "batch-07-wikisource-changes.csv", DOCS / "batch-07-wikisource-changes.csv")
     copyfile(data / "batch-08-wikisource-changes.csv", DOCS / "batch-08-wikisource-changes.csv")
     copyfile(data / "batch-09-wikisource-changes.csv", DOCS / "batch-09-wikisource-changes.csv")
+    copyfile(data / "batch-10-wikisource-changes.csv", DOCS / "batch-10-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
@@ -249,10 +258,11 @@ def main():
 <li><a href="judges-and-first-temple.html">The Judges and the First Temple</a></li>
 <li><a href="ezra-and-great-assembly.html">Ezra and the Great Assembly</a></li>
 <li><a href="oral-transmission.html">Oral Transmission and the First Records</a></li>
+<li><a href="antigonus-to-hillel.html">From Antigonus to Hillel</a></li>
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through Simeon the Just and Meiri’s account of how the sages began to write down oral teachings.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the history through Hillel’s appointment by the elders of Beteira and Meiri’s account of how the sages began to write down oral teachings.</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>
@@ -308,7 +318,14 @@ def main():
     render_section(
         oral, "oral-transmission.html", "Oral Transmission and the First Records", "5v–6r",
         oral_starts, "batch-09-wikisource-changes.csv",
-        previous_page=("ezra-and-great-assembly.html", "Ezra and the Great Assembly"), continued_folio=28,
+        previous_page=("ezra-and-great-assembly.html", "Ezra and the Great Assembly"),
+        next_page=("antigonus-to-hillel.html", "From Antigonus to Hillel"), continued_folio=28,
+    )
+    render_section(
+        tannaim, "antigonus-to-hillel.html", "From Antigonus to Hillel", "6r–7r",
+        tannaim_starts, "batch-10-wikisource-changes.csv",
+        previous_page=("oral-transmission.html", "Oral Transmission and the First Records"), continued_folio=29,
+        printed_heading="סדר התנאים חכמי המשנה המקבלים זה מזה",
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
@@ -330,7 +347,7 @@ def main():
         '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
         '<link rel="canonical" href="opening.html"><meta http-equiv="refresh" content="0; url=opening.html">'
         '<a href="opening.html">The opening section</a>', encoding="utf-8")
-    print(f"Built 9 reading pages with {len(rows)} bilingual rows.")
+    print(f"Built 10 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":
