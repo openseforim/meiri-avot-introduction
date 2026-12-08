@@ -21,8 +21,8 @@ SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 # The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
-STATUS = "In progress · 15 of 36 pages, through the destruction of the Second Temple"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r", 30: "6v", 31: "7r", 32: "7v", 33: "8r"}
+STATUS = "In progress · 16 of 36 pages, through the Second Temple rulers and sages"
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r", 30: "6v", 31: "7r", 32: "7v", 33: "8r", 34: "8v"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
@@ -222,7 +222,12 @@ def main():
         row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
         for row in hillel if "pageStart" in row
     }
-    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral + tannaim + hillel
+    rulers = json.loads((data / "batch-12.json").read_text(encoding="utf-8-sig"))
+    rulers_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in rulers if "pageStart" in row
+    }
+    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral + tannaim + hillel + rulers
     ids = [row["id"] for row in rows]
     if not rows or len(set(ids)) != len(rows):
         raise ValueError("The pilot must have nonempty, uniquely identified rows.")
@@ -244,6 +249,7 @@ def main():
     copyfile(data / "batch-09-wikisource-changes.csv", DOCS / "batch-09-wikisource-changes.csv")
     copyfile(data / "batch-10-wikisource-changes.csv", DOCS / "batch-10-wikisource-changes.csv")
     copyfile(data / "batch-11-wikisource-changes.csv", DOCS / "batch-11-wikisource-changes.csv")
+    copyfile(data / "batch-12-wikisource-changes.csv", DOCS / "batch-12-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
@@ -266,10 +272,11 @@ def main():
 <li><a href="oral-transmission.html">Oral Transmission and the First Records</a></li>
 <li><a href="antigonus-to-hillel.html">From Antigonus to Hillel</a></li>
 <li><a href="hillel-and-shammai.html">Hillel, Shammai, and the Two Houses</a></li>
+<li><a href="second-temple-rulers.html">Rulers and Sages of the Second Temple</a></li>
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the history through the destruction of the Second Temple and Meiri’s account of how the sages began to write down oral teachings.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the history through the destruction of the Second Temple, including the rulers and sages of that period, and Meiri’s account of how the sages began to write down oral teachings.</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>
@@ -338,7 +345,13 @@ def main():
     render_section(
         hillel, "hillel-and-shammai.html", "Hillel, Shammai, and the Two Houses", "7r–8r",
         hillel_starts, "batch-11-wikisource-changes.csv",
-        previous_page=("antigonus-to-hillel.html", "From Antigonus to Hillel"), continued_folio=31,
+        previous_page=("antigonus-to-hillel.html", "From Antigonus to Hillel"),
+        next_page=("second-temple-rulers.html", "Rulers and Sages of the Second Temple"), continued_folio=31,
+    )
+    render_section(
+        rulers, "second-temple-rulers.html", "Rulers and Sages of the Second Temple", "8r–8v",
+        rulers_starts, "batch-12-wikisource-changes.csv",
+        previous_page=("hillel-and-shammai.html", "Hillel, Shammai, and the Two Houses"), continued_folio=33,
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
@@ -360,7 +373,7 @@ def main():
         '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
         '<link rel="canonical" href="opening.html"><meta http-equiv="refresh" content="0; url=opening.html">'
         '<a href="opening.html">The opening section</a>', encoding="utf-8")
-    print(f"Built 11 reading pages with {len(rows)} bilingual rows.")
+    print(f"Built 12 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":
