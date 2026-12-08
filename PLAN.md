@@ -78,6 +78,6 @@ Added `data/batch-18.json` (8 units, entries 103–137, folio 11v, Berkeley seq 
 
 - **Collation:** Transcribed and collated line by line from the full-size Harvard PDF images (seq 40), with the Berkeley image (`seq-040.png`) supplying the top lines cut by Harvard (Bava Kamma through Eduyot 109) and line-edge letters.
 - **References checked** against the local Sefaria corpus: Bava Kamma 114a; Bava Metzia 83a (Stern prints 83b) and 93b (Yadua the Babylonian, where Stern prints שם); Makkot 23b; Mishnah Eduyot 2:5 (Stern prints 5:7 for Joshua ben Matya), 5:6, 6:2, 7:5, 7:8, 8:1–2; Pirkei Avot 1:2–3, 1:17, 2:2, 2:4, 2:8, 3:6, 3:11, 4:4–5, 4:7, 4:9, 4:15–16, 4:19–21, 5:20, 5:22–23, 6:2, 6:9; Sanhedrin 26a and Mishnah Oktzin 3:12 (in Stern's editor's notes).
-- **Print peculiarities preserved and noted:** `קי״א` (111) printed for `קי״ז` (117) on Simeon the Righteous (`b18-06`); `באו׳ ד׳`, `ממנו וכ ולא`, `שהעידו`, and the unidentified abbreviation `הרת״ל` in the long editorial note on `b18-04`.
+- **Print peculiarities preserved and noted:** `קי״א` (111) printed for `קי״ז` (117) on Simeon the Righteous (`b18-06`); `באו׳ ך׳`, `ממנו וכ ולא`, and `שהעידו` in the long editorial note on `b18-04`.
 - **Editor's notes:** Translated inline with `[Stern’s editor]`, following section 17 (`batch-17.json`).
-- **Wikisource diff:** No local Wikisource file was on disk; `data/batch-18-wikisource-changes.csv` carries a placeholder note pending a local copy of revision 3073323.
+- **Wikisource diff:** Saved Wikisource revision 3073323 to `data/wikisource-3073323.txt`, cross-checked `b18-04` (resolving `להרשב״ץ` and `הרמ״ל בה׳ ת״ת רפ״ז` in the small Rashi type), and generated `data/batch-18-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
