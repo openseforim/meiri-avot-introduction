@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this edition, please cite it as below."
+title: "Introduction to Avot: reading edition with English translation"
+type: dataset
+authors:
+  - family-names: Brand
+    given-names: Ezra
+abstract: "Meiri’s account of the transmission of rabbinic learning, with a close English translation. Wikisource Hebrew collated against the Berkeley scan, with aligned English and source notes."
+license: CC-BY-SA-4.0
+url: "https://openseforim.org/meiri-avot-introduction/"
+repository-code: "https://github.com/openseforim/meiri-avot-introduction"
+keywords:
+  - "Judaica"
+  - "Hebrew"
+  - "digital humanities"
+  - "translation"
+  - "digital edition"

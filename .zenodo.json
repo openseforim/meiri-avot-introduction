@@ -1,0 +1,33 @@
+{
+  "title": "Introduction to Avot: reading edition with English translation",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "description": "<p>Meiri’s account of the transmission of rabbinic learning, with a close English translation.</p><p>Wikisource Hebrew collated against the Berkeley scan, with aligned English and source notes.</p><p>Read online: <a href=\"https://openseforim.org/meiri-avot-introduction/\">https://openseforim.org/meiri-avot-introduction/</a></p>",
+  "creators": [
+    {
+      "name": "Brand, Ezra"
+    }
+  ],
+  "license": "cc-by-sa-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Judaica",
+    "Hebrew",
+    "digital humanities",
+    "translation",
+    "digital edition"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://openseforim.org/meiri-avot-introduction/",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-other"
+    },
+    {
+      "identifier": "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq=19",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-book"
+    }
+  ]
+}
