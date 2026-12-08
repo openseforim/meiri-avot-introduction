@@ -71,3 +71,13 @@ The Hebrew of sections 5–17 (ff. 3v–11r, Berkeley seq 24–39) was read line
 - **Not corrected by design:** plene and defective spellings, abbreviation marks, the print's forms of names (יאודה, יאושע), ר׳ against רבי.
 - **Limits.** The Harvard images cut the top two or three lines of most pages and one to four letters at the line ends. Those lines (the units at the page tops of ff. 4r–11r) were read only for sense on the small Berkeley images. Small-type folio numbers in the catalogue (sections 15–17) were compared only where the reader's number was doubtful: Orlah (b15-14), Ma'aserot 3:8 (b16-02), Eruvin 82b (b16-05), Sotah (b17-07) and Zavim (b14-06) stay as they were, not confirmed.
 - **Open:** full-size Berkeley images for the cut lines; the Salonica 1821 witness; the `batch-NN-wikisource-changes.csv` files, which do not have these corrections.
+
+## Batch 18 (Seder Nezikin) · 08-Dec-2026 (Antigravity / Gemini)
+
+Added `data/batch-18.json` (8 units, entries 103–137, folio 11v, Berkeley seq 40), covering Bava Kamma, Bava Metzia, Makkot, Eduyot, and Avot.
+
+- **Collation:** Transcribed and collated line by line from the full-size Harvard PDF images (seq 40), with the Berkeley image (`seq-040.png`) supplying the top lines cut by Harvard (Bava Kamma through Eduyot 109) and line-edge letters.
+- **References checked** against the local Sefaria corpus: Bava Kamma 114a; Bava Metzia 83a (Stern prints 83b) and 93b (Yadua the Babylonian, where Stern prints שם); Makkot 23b; Mishnah Eduyot 2:5 (Stern prints 5:7 for Joshua ben Matya), 5:6, 6:2, 7:5, 7:8, 8:1–2; Pirkei Avot 1:2–3, 1:17, 2:2, 2:4, 2:8, 3:6, 3:11, 4:4–5, 4:7, 4:9, 4:15–16, 4:19–21, 5:20, 5:22–23, 6:2, 6:9; Sanhedrin 26a and Mishnah Oktzin 3:12 (in Stern's editor's notes).
+- **Print peculiarities preserved and noted:** `קי״א` (111) printed for `קי״ז` (117) on Simeon the Righteous (`b18-06`); `באו׳ ד׳`, `ממנו וכ ולא`, `שהעידו`, and the unidentified abbreviation `הרת״ל` in the long editorial note on `b18-04`.
+- **Editor's notes:** Translated inline with `[Stern’s editor]`, following section 17 (`batch-17.json`).
+- **Wikisource diff:** No local Wikisource file was on disk; `data/batch-18-wikisource-changes.csv` carries a placeholder note pending a local copy of revision 3073323.
