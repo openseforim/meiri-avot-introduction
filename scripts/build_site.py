@@ -29,6 +29,14 @@ def italic(text):
     return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", escape(text))
 
 
+def render_translation(text):
+    parts = re.split(r"(\[(?:ref: [^\]\n]+|\d+–\d+ (?:BCE|CE))\])", text)
+    return "".join(
+        f'<span class="ref">[{escape(part[1:-1].removeprefix("ref: "))}]</span>' if index % 2 else italic(part)
+        for index, part in enumerate(parts)
+    )
+
+
 def write_page(filename, title, body):
     page = f"""<!doctype html>
 <html lang="en">
@@ -49,7 +57,7 @@ def write_page(filename, title, body):
 
 
 BYLINES = f"""<p class="meta">Hebrew based on the <a href="{escape(WIKI)}">Wikisource transcription, revision 3073323</a>, collated against Stern’s Vienna 1854 edition and licensed <a href="{LICENSE}" rel="license">CC BY-SA 4.0</a>.</p>
-<p class="meta">English translation by GPT (OpenAI), directed by Ezra Brand. Verse numbers follow Sefaria.</p>"""
+<p class="meta">English translation by GPT (OpenAI), directed by Ezra Brand. Verse numbers follow Sefaria. Bracketed CE and BCE ranges give the equivalent civil years in the traditional Hebrew calendar.</p>"""
 
 
 def render_section(rows, filename, heading, extent, page_starts, changes, *,
@@ -72,7 +80,6 @@ def render_section(rows, filename, heading, extent, page_starts, changes, *,
             )
             hebrew = hebrew.replace(escape(first_words), marker + escape(first_words), 1)
             marked.add(number)
-        ref = f' <span class="ref">[{escape(row["refs"])}]</span>' if row.get("refs") else ""
         note_link = ""
         if row.get("note"):
             number = len(notes) + 1
@@ -85,7 +92,7 @@ def render_section(rows, filename, heading, extent, page_starts, changes, *,
             f'<div class="row" id="{key}" data-label="{label}">'
             f'<a class="ln" href="#{key}" aria-label="Link to {label}">{line:02}</a>'
             f'<p class="he" lang="he" dir="rtl">{hebrew}</p>'
-            f'<p class="en">{italic(row["en"])}{ref}{note_link}</p></div>'
+            f'<p class="en">{render_translation(row["en"])}{note_link}</p></div>'
         )
     if set(page_starts) != marked:
         raise ValueError("Missing exact folio markers.")
