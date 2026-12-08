@@ -26,10 +26,10 @@ Menaḥem ha-Meiri’s historical introduction to *Beit ha-Beḥirah* on *Avot*,
 | Collated and translated | Tannaim in Baraitot: Zeraim and Moed, folios 12r–12v, 9 bilingual units |
 | Collated and translated | Tannaim in Baraitot: Nashim, Nezikin, and Kodashim, folios 12v–13r, 7 bilingual units |
 | Collated and translated | Tannaim in Baraitot: Toharot, folios 13r–14r, 6 bilingual units |
-| Collated and translated | Other Baraitot, the Mishnah, and the Transition to the Amoraim, folios 14r–15v, 10 bilingual units |
-| Collated and translated | The Amoraim and the Savoraim, folios 15v–16r, 5 bilingual units |
-| Collated and translated | The Geonim, folios 16r–16v, 3 bilingual units |
-| Collated and translated | The Rabbanim and Colophon, folios 16v–18v, 10 bilingual units |
+| Collated and translated | Other Baraitot, the Mishnah, and the Transition to the Amoraim, folios 14r–15v, 19 bilingual units |
+| Collated and translated | The Amoraim and the Savoraim, folios 15v–16r, 11 bilingual units |
+| Collated and translated | The Geonim, folios 16r–16v, 9 bilingual units |
+| Collated and translated | The Rabbanim and Colophon, folios 16v–18v, 30 bilingual units |
 | Base witness | Berkeley copy of S. G. Stern’s Vienna 1854 edition |
 
 The Hebrew starts from [Wikisource revision 3073323](https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323) and is checked against the [Berkeley scan](https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq=19). The Harvard scan is a second copy of the same edition; its full-size images were used for line-by-line collation (see PLAN.md). The text is also available on [AlHaTorah](https://mishna.alhatorah.org/Dual/Meiri/Avot/0) as a comparison witness. Collation with Palagi’s Salonica 1821 edition is pending a legible witness. The English is by GPT (OpenAI; sections 1–17, reviewed by Claude) and Gemini 4 Argon (Google; sections 18 onward), directed by Ezra Brand. The introduction is 36 pages in Stern (ff. 1r–18v); all 36 pages are translated. Biblical numbering follows Sefaria.
