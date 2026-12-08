@@ -9,6 +9,7 @@ import re
 import subprocess
 from pathlib import Path
 from shutil import copyfile
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -20,8 +21,8 @@ SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 # The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
-STATUS = "In progress · 6 of 36 pages, to the giving of the Torah"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v"}
+STATUS = "In progress · 7 of 36 pages, through the discussion of prophecy"
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
@@ -31,16 +32,49 @@ def italic(text):
     return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", escape(text))
 
 
+SEFARIA_TITLES = {
+    "Avot": "Pirkei Avot",
+    "Ḥagigah": "Chagigah",
+    "Mekhilta de-Rabbi Yishmael, Ba-Ḥodesh": "Mekhilta DeRabbi Yishmael, Tractate Bachodesh",
+    "Mishneh Torah, Foreign Worship": "Mishneh Torah, Foreign Worship and Customs of the Nations",
+}
+OTHER_SOURCES = {
+    "Avot de-Rabbi Natan B 1": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Avot-de-Rabbi-Natan-Schechter-1887-HB38247.pdf#page=36",
+}
+
+
+def citation_links(text):
+    links = []
+    title = ""
+    for item in text.split("; "):
+        citation = item.removeprefix("cf. ")
+        qualifier = "cf. " if citation != item else ""
+        if citation in OTHER_SOURCES:
+            href = OTHER_SOURCES[citation]
+            title = ""
+        else:
+            match = re.fullmatch(r"(?:(.+?) )?(\d+(?:[ab]|(?::\d+)+(?:[–-]\d+)?))", citation)
+            if not match or not (match[1] or title):
+                raise ValueError(f"Unrecognized citation: {item!r} in {text!r}")
+            title = match[1] or title
+            source = SEFARIA_TITLES.get(title, title).replace(" ", "_")
+            location = match[2].replace(":", ".").replace("–", "-")
+            href = "https://www.sefaria.org/" + quote(f"{source}.{location}", safe="._-")
+        links.append(f'{qualifier}<a class="ref" href="{escape(href)}">{escape(citation)}</a>')
+    return "; ".join(links)
+
+
 def render_translation(text):
-    text = italic(text)
-
-    def bracket(match):
-        body = match.group(1)
-        citation = body.startswith("ref: ")
-        classes = "translator-bracket ref" if citation else "translator-bracket"
-        return f'<span class="{classes}">[{body.removeprefix("ref: ")}]</span>'
-
-    return re.sub(r"\[([^\[\]\n]+)\]", bracket, text)
+    parts = re.split(r"(\[[^\[\]\n]+\])", text)
+    rendered = []
+    for index, part in enumerate(parts):
+        if index % 2 == 0:
+            rendered.append(italic(part))
+        elif part.startswith("[ref: "):
+            rendered.append(f'<span class="translator-bracket ref">[{citation_links(part[6:-1])}]</span>')
+        else:
+            rendered.append(f'<span class="translator-bracket">{italic(part)}</span>')
+    return "".join(rendered)
 
 
 def write_page(filename, title, body):
@@ -150,7 +184,12 @@ def main():
         row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
         for row in moses if "pageStart" in row
     }
-    rows = opening + chronology + abraham + moses
+    prophecy = json.loads((data / "batch-05.json").read_text(encoding="utf-8-sig"))
+    prophecy_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in prophecy if "pageStart" in row
+    }
+    rows = opening + chronology + abraham + moses + prophecy
     ids = [row["id"] for row in rows]
     if not rows or len(set(ids)) != len(rows):
         raise ValueError("The pilot must have nonempty, uniquely identified rows.")
@@ -165,6 +204,7 @@ def main():
     copyfile(data / "batch-02-wikisource-changes.csv", DOCS / "batch-02-wikisource-changes.csv")
     copyfile(data / "batch-03-wikisource-changes.csv", DOCS / "batch-03-wikisource-changes.csv")
     copyfile(data / "batch-04-wikisource-changes.csv", DOCS / "batch-04-wikisource-changes.csv")
+    copyfile(data / "batch-05-wikisource-changes.csv", DOCS / "batch-05-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
@@ -180,10 +220,11 @@ def main():
 <li><a href="adam-through-the-dispersion.html">Adam through the Dispersion</a></li>
 <li><a href="abraham.html">Abraham</a></li>
 <li><a href="isaac-to-sinai.html">From Isaac to Sinai</a></li>
+<li><a href="moses-and-prophecy.html">Moses and Prophecy</a></li>
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through the giving of the Torah.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through Sinai and his discussion of prophecy.</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>
@@ -209,7 +250,13 @@ def main():
     render_section(
         moses, "isaac-to-sinai.html", "From Isaac to Sinai", "3r–3v",
         moses_starts, "batch-04-wikisource-changes.csv",
-        previous_page=("abraham.html", "Abraham"), continued_folio=23,
+        previous_page=("abraham.html", "Abraham"),
+        next_page=("moses-and-prophecy.html", "Moses and Prophecy"), continued_folio=23,
+    )
+    render_section(
+        prophecy, "moses-and-prophecy.html", "Moses and Prophecy", "3v–4r",
+        prophecy_starts, "batch-05-wikisource-changes.csv",
+        previous_page=("isaac-to-sinai.html", "From Isaac to Sinai"), continued_folio=24,
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
@@ -231,7 +278,7 @@ def main():
         '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
         '<link rel="canonical" href="opening.html"><meta http-equiv="refresh" content="0; url=opening.html">'
         '<a href="opening.html">The opening section</a>', encoding="utf-8")
-    print(f"Built 4 reading pages with {len(rows)} bilingual rows.")
+    print(f"Built 5 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":

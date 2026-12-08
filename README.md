@@ -8,9 +8,10 @@ Menaḥem ha-Meiri’s historical introduction to *Beit ha-Beḥirah* on *Avot*,
 | Collated and translated | Adam through the Dispersion, folios 2r–2v, 9 bilingual units |
 | Collated and translated | Abraham, folios 2v–3r, 9 bilingual units |
 | Collated and translated | From Isaac to Sinai, folios 3r–3v, 7 bilingual units |
+| Collated and translated | Moses and Prophecy, folios 3v–4r, 10 bilingual units |
 | Base witness | Berkeley copy of S. G. Stern’s Vienna 1854 edition |
 
-The Hebrew starts from [Wikisource revision 3073323](https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323) and is checked against the [Berkeley scan](https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq=19). The Harvard scan is a second copy of the same edition; its full-size images were used on 08-Dec-2026 to check the doubtful readings (see the review section of PLAN.md). Collation with Palagi’s Salonica 1821 edition is pending a legible witness. The English is by GPT (OpenAI), reviewed by Claude (Anthropic), directed by Ezra Brand. The introduction is 36 pages in Stern (ff. 1r–18v); 6 are done. Biblical numbering follows Sefaria.
+The Hebrew starts from [Wikisource revision 3073323](https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323) and is checked against the [Berkeley scan](https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq=19). The Harvard scan is a second copy of the same edition; its full-size images were used on 08-Dec-2026 to check the doubtful readings (see the review section of PLAN.md). Collation with Palagi’s Salonica 1821 edition is pending a legible witness. The English is by GPT (OpenAI), reviewed by Claude (Anthropic), directed by Ezra Brand. The introduction is 36 pages in Stern (ff. 1r–18v); 7 contain translated text. Biblical numbering follows Sefaria.
 
 The source units and Wikisource change log are in the data folder. To build, run python 3.13 with scripts/build_site.py from the repository. The script uses the sibling openseforim-site checkout and pilot folio images in the sibling openseforim-scans repository. Run scripts/preview.py with Python 3.13 to preview the result.
 
