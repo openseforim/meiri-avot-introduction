@@ -21,8 +21,8 @@ SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 # The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
-STATUS = "In progress · 7 of 36 pages, through the discussion of prophecy"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r"}
+STATUS = "In progress · 8 of 36 pages, through Joshua and the elders"
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
@@ -189,7 +189,12 @@ def main():
         row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
         for row in prophecy if "pageStart" in row
     }
-    rows = opening + chronology + abraham + moses + prophecy
+    joshua = json.loads((data / "batch-06.json").read_text(encoding="utf-8-sig"))
+    joshua_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in joshua if "pageStart" in row
+    }
+    rows = opening + chronology + abraham + moses + prophecy + joshua
     ids = [row["id"] for row in rows]
     if not rows or len(set(ids)) != len(rows):
         raise ValueError("The pilot must have nonempty, uniquely identified rows.")
@@ -205,6 +210,7 @@ def main():
     copyfile(data / "batch-03-wikisource-changes.csv", DOCS / "batch-03-wikisource-changes.csv")
     copyfile(data / "batch-04-wikisource-changes.csv", DOCS / "batch-04-wikisource-changes.csv")
     copyfile(data / "batch-05-wikisource-changes.csv", DOCS / "batch-05-wikisource-changes.csv")
+    copyfile(data / "batch-06-wikisource-changes.csv", DOCS / "batch-06-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
@@ -221,10 +227,11 @@ def main():
 <li><a href="abraham.html">Abraham</a></li>
 <li><a href="isaac-to-sinai.html">From Isaac to Sinai</a></li>
 <li><a href="moses-and-prophecy.html">Moses and Prophecy</a></li>
+<li><a href="moses-to-joshua.html">From Moses to Joshua</a></li>
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through Sinai and his discussion of prophecy.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through Joshua and the elders.</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>
@@ -256,7 +263,13 @@ def main():
     render_section(
         prophecy, "moses-and-prophecy.html", "Moses and Prophecy", "3v–4r",
         prophecy_starts, "batch-05-wikisource-changes.csv",
-        previous_page=("isaac-to-sinai.html", "From Isaac to Sinai"), continued_folio=24,
+        previous_page=("isaac-to-sinai.html", "From Isaac to Sinai"),
+        next_page=("moses-to-joshua.html", "From Moses to Joshua"), continued_folio=24,
+    )
+    render_section(
+        joshua, "moses-to-joshua.html", "From Moses to Joshua", "4r–4v",
+        joshua_starts, "batch-06-wikisource-changes.csv",
+        previous_page=("moses-and-prophecy.html", "Moses and Prophecy"), continued_folio=25,
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
@@ -278,7 +291,7 @@ def main():
         '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
         '<link rel="canonical" href="opening.html"><meta http-equiv="refresh" content="0; url=opening.html">'
         '<a href="opening.html">The opening section</a>', encoding="utf-8")
-    print(f"Built 5 reading pages with {len(rows)} bilingual rows.")
+    print(f"Built 6 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":
