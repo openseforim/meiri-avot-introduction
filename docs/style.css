@@ -113,3 +113,13 @@ header.home { max-width: 760px; }
 @media (max-width: 720px) {
   .row { grid-template-areas: "hebrew" "english"; }
 }
+
+.row .en .translator-bracket {
+  color: var(--muted);
+  font-size: .82em;
+  font-style: normal;
+}
+.row .en .translator-bracket .os-vref {
+  color: inherit;
+  font: inherit;
+}

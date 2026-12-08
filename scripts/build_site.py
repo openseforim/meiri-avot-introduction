@@ -30,11 +30,15 @@ def italic(text):
 
 
 def render_translation(text):
-    parts = re.split(r"(\[(?:ref: [^\]\n]+|\d+–\d+ (?:BCE|CE))\])", text)
-    return "".join(
-        f'<span class="ref">[{escape(part[1:-1].removeprefix("ref: "))}]</span>' if index % 2 else italic(part)
-        for index, part in enumerate(parts)
-    )
+    text = italic(text)
+
+    def bracket(match):
+        body = match.group(1)
+        citation = body.startswith("ref: ")
+        classes = "translator-bracket ref" if citation else "translator-bracket"
+        return f'<span class="{classes}">[{body.removeprefix("ref: ")}]</span>'
+
+    return re.sub(r"\[([^\[\]\n]+)\]", bracket, text)
 
 
 def write_page(filename, title, body):
