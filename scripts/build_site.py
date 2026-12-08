@@ -19,7 +19,7 @@ TITLE = "Menaḥem ha-Meiri’s Introduction to Avot"
 SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r"}
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
@@ -143,7 +143,12 @@ def main():
         row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
         for row in abraham if "pageStart" in row
     }
-    rows = opening + chronology + abraham
+    moses = json.loads((data / "batch-04.json").read_text(encoding="utf-8-sig"))
+    moses_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in moses if "pageStart" in row
+    }
+    rows = opening + chronology + abraham + moses
     ids = [row["id"] for row in rows]
     if not rows or len(set(ids)) != len(rows):
         raise ValueError("The pilot must have nonempty, uniquely identified rows.")
@@ -157,11 +162,12 @@ def main():
     copyfile(data / "wikimedia-changes.csv", DOCS / "wikisource-changes.csv")
     copyfile(data / "batch-02-wikisource-changes.csv", DOCS / "batch-02-wikisource-changes.csv")
     copyfile(data / "batch-03-wikisource-changes.csv", DOCS / "batch-03-wikisource-changes.csv")
+    copyfile(data / "batch-04-wikisource-changes.csv", DOCS / "batch-04-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
 <p class="sub" lang="he" dir="rtl">הקדמה למסכת אבות</p>
-<p class="meta">In progress · Through Abraham</p>
+<p class="meta">In progress · Through the giving of the Torah</p>
 </header>
 <article>
 <p>The opening of <i>Beit ha-Beḥirah</i> on <i>Avot</i> explains the tractate’s purpose and the reasons for tracing the transmission of its teachings.</p>
@@ -171,10 +177,11 @@ def main():
 <li><a href="pilot.html">The opening section</a></li>
 <li><a href="adam-through-the-dispersion.html">Adam through the Dispersion</a></li>
 <li><a href="abraham.html">Abraham</a></li>
+<li><a href="isaac-to-sinai.html">From Isaac to Sinai</a></li>
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through Abraham.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through the giving of the Torah.</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>
@@ -194,12 +201,18 @@ def main():
     render_section(
         abraham, "abraham.html", "Abraham", "2v–3r",
         abraham_starts, "batch-03-wikisource-changes.csv",
-        previous_page=("adam-through-the-dispersion.html", "Adam through the Dispersion"), continued_folio=22,
+        previous_page=("adam-through-the-dispersion.html", "Adam through the Dispersion"),
+        next_page=("isaac-to-sinai.html", "From Isaac to Sinai"), continued_folio=22,
+    )
+    render_section(
+        moses, "isaac-to-sinai.html", "From Isaac to Sinai", "3r–3v",
+        moses_starts, "batch-04-wikisource-changes.csv",
+        previous_page=("abraham.html", "Abraham"), continued_folio=23,
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
         "title": "Introduction to Avot", "title_he": "הקדמה למסכת אבות",
-        "author": "Menaḥem ha-Meiri", "status_label": "In progress · Through Abraham",
+        "author": "Menaḥem ha-Meiri", "status_label": "In progress · Through the giving of the Torah",
         "start": "pilot.html", "start_label": "the opening section",
         "summary": "Meiri’s account of the transmission of rabbinic learning, with a close English translation.",
         "base_edition": {"label": "Stern, Vienna 1854 (Berkeley copy)", "scan_url": SCAN_URL + "19"},
@@ -211,7 +224,7 @@ def main():
     }
     (DOCS / "work.json").write_text(json.dumps(work, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     subprocess.run([sys.executable, str(SHARED / "tools" / "postbuild.py"), SLUG, str(DOCS)], check=True)
-    print(f"Built 3 reading pages with {len(rows)} bilingual rows.")
+    print(f"Built 4 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":
