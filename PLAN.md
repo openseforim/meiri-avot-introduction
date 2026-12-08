@@ -124,3 +124,11 @@ Added `data/batch-22.json` (6 units, entries 66–82 + Stern's editor's 1.5-page
 - **References checked** against local Sefaria: Nazir 56b, Bekhorot 10b.
 - **Editor's notes:** Moved into footnotes; the 1.5-page editorial supplement (`b22-06`, ff. 13v–14r) is kept verbatim in Hebrew in muted `.editor-note-he` styling and summarized clearly in English and footnote.
 - **Wikisource diff:** Generated `data/batch-22-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
+
+## Batch 23 (Other Baraitot, the Mishnah, and the Transition to the Amoraim) · 08-Dec-2026 (Gemini 4 Argon)
+
+Added `data/batch-23.json` (10 units, folios 14r–15v, Berkeley seqs 45–48).
+
+- **Collation:** Collated against Harvard PDF seqs 46–47 and Berkeley `seq-045.png`–`seq-048.png`. Restored `אמוראים` (`b23-01`), `חידוש` (`b23-02`), `דפ״ה ע״א` (Chullin 85a, `b23-05`), `שנטעו` (`b23-08`), `ור׳ נתן` without `רבי` (`b23-09`), and `כרבי` (`b23-10`).
+- **References checked** against local Sefaria: Bava Batra 2a, Chullin 7a, 65a, 85a, 141a, Nedarim 41a, Eruvin 16b, 50b, Sanhedrin 86a, Ketubot 69b, Taanit 21a, Sukkah 28a, Bava Metzia 33a, 86a, Horayot 13b, Berakhot 28a, Beitzah 31a, Yevamot 43a, Mishnah Kelim 13:8, Mishnah Avot 2:2.
+- **Wikisource diff:** Generated `data/batch-23-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
