@@ -140,3 +140,11 @@ Added `data/batch-24.json` (5 units, folios 15v–16r, Berkeley seqs 48–49).
 - **Collation:** Collated against Harvard PDF seq 49 and Berkeley `seq-048.png` / `seq-049.png`. Preserved Stern's lacuna after `ושמואל`, `יקי״א ע״ב`, `השל״ח`, `כ״ח`, `מדי כתיל`, omission of `ומר בבא`, and `דט״י ע״א`.
 - **References checked** against local Sefaria: Ketubot 106a, Chullin 111b, I Kings 22:36.
 - **Wikisource diff:** Generated `data/batch-24-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
+
+## Batch 25 (The Geonim) · 08-Dec-2026 (Gemini 4 Argon)
+
+Added `data/batch-25.json` (3 units, folios 16r–16v, Berkeley seqs 49–50).
+
+- **Collation:** Collated against Harvard PDF seqs 49–50 and Berkeley `seq-049.png` / `seq-050.png`. Preserved Stern's `סיירא`, `ענן ושמואל`, `לארץ ספרד`, dittography on R. Sherira, `ועיניו רואות גדול`, and `מע׳ ס׳` in the editorial note on Saadia.
+- **References checked:** Job 7:9.
+- **Wikisource diff:** Generated `data/batch-25-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
