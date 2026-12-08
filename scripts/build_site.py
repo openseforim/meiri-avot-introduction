@@ -21,8 +21,8 @@ SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 # The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
-STATUS = "In progress · 19 of 36 pages, through the introduction to the Tannaim catalogue"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r", 30: "6v", 31: "7r", 32: "7v", 33: "8r", 34: "8v", 35: "9r", 36: "9v", 37: "10r"}
+STATUS = "In progress · 20 of 36 pages, through Seder Zeraim in the Tannaim catalogue"
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r", 30: "6v", 31: "7r", 32: "7v", 33: "8r", 34: "8v", 35: "9r", 36: "9v", 37: "10r", 38: "10v"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
@@ -245,7 +245,12 @@ def main():
         row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
         for row in catalogue if "pageStart" in row
     }
-    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral + tannaim + hillel + rulers + mishnah + catalogue
+    zeraim = json.loads((data / "batch-15.json").read_text(encoding="utf-8-sig"))
+    zeraim_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in zeraim if "pageStart" in row
+    }
+    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral + tannaim + hillel + rulers + mishnah + catalogue + zeraim
     ids = [row["id"] for row in rows]
     if not rows or len(set(ids)) != len(rows):
         raise ValueError("The pilot must have nonempty, uniquely identified rows.")
@@ -270,6 +275,7 @@ def main():
     copyfile(data / "batch-12-wikisource-changes.csv", DOCS / "batch-12-wikisource-changes.csv")
     copyfile(data / "batch-13-wikisource-changes.csv", DOCS / "batch-13-wikisource-changes.csv")
     copyfile(data / "batch-14-wikisource-changes.csv", DOCS / "batch-14-wikisource-changes.csv")
+    copyfile(data / "batch-15-wikisource-changes.csv", DOCS / "batch-15-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
@@ -295,10 +301,11 @@ def main():
 <li><a href="second-temple-rulers.html">Rulers and Sages of the Second Temple</a></li>
 <li><a href="tannaim-after-destruction.html">The Tannaim after the Destruction</a></li>
 <li><a href="identifying-the-tannaim.html">Identifying the Tannaim in the Mishnah</a></li>
+<li><a href="tannaim-in-zeraim.html">The Tannaim in Seder Zeraim</a></li>
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the history through the compilation of the Mishnah and Meiri’s introduction to his catalogue of the Tannaim.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the history through the compilation of the Mishnah and the Seder Zeraim entries in Meiri’s catalogue of the Tannaim.</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>
@@ -387,7 +394,13 @@ def main():
         catalogue, "identifying-the-tannaim.html", "Identifying the Tannaim in the Mishnah", "9r–10r",
         catalogue_starts, "batch-14-wikisource-changes.csv",
         previous_page=("tannaim-after-destruction.html", "The Tannaim after the Destruction"),
-        continued_folio=35,
+        next_page=("tannaim-in-zeraim.html", "The Tannaim in Seder Zeraim"), continued_folio=35,
+    )
+    render_section(
+        zeraim, "tannaim-in-zeraim.html", "The Tannaim in Seder Zeraim", "10r–10v",
+        zeraim_starts, "batch-15-wikisource-changes.csv",
+        previous_page=("identifying-the-tannaim.html", "Identifying the Tannaim in the Mishnah"),
+        continued_folio=37, printed_heading="בס׳ זרעים · סדר תנאים הנזכרים במשניות בכל הש״ס",
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
@@ -409,7 +422,7 @@ def main():
         '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
         '<link rel="canonical" href="opening.html"><meta http-equiv="refresh" content="0; url=opening.html">'
         '<a href="opening.html">The opening section</a>', encoding="utf-8")
-    print(f"Built 14 reading pages with {len(rows)} bilingual rows.")
+    print(f"Built 15 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":
