@@ -97,3 +97,11 @@ Added `data/batch-20.json` (9 units, introductory paragraph + entries 1–40, fo
 - **Collation:** Baseline from `data/wikisource-3073323.txt` (lines 193–236), collated line by line against Harvard PDF seqs 41–42 and Berkeley `seq-041.png` / `seq-042.png`. Restored print readings including `פ״ד` (R. Mona), `דוסאי (פ״ג)`, `איסי הבבלי`, `שיניה`, `פ״ג` (printed for `כ״ג`, entry 23), `ג״ל` (reversed for `ל״ג`, entry 33), `ספי״ו`, `אבקולס`, `ר׳ יוחנן בן אליעזר ן׳ קוסריון`, and `סב״פ` (transposed for `ספ״ב`).
 - **References checked** against the local Sefaria corpus: Shabbat 134a, Horayot 13b, Gittin 65b, Sukkah 27b.
 - **Wikisource diff:** Generated `data/batch-20-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
+
+## Batch 21 (Tannaim in Baraitot: Nashim, Nezikin, and Kodashim) · 08-Dec-2026 (Antigravity / Gemini)
+
+Added `data/batch-21.json` (7 units, entries 41–65, folios 12v–13r, Berkeley seqs 42–43).
+
+- **Collation:** Baseline from `data/wikisource-3073323.txt` (lines 238–264), collated line by line against Harvard PDF seqs 42–43 and Berkeley `seq-042.png` / `seq-043.png`. Confirmed Stern omits entry 43 (Ketubot, supplied in Wikisource); preserved Stern's reversed numerals (`ב״ן`, `ג״ן`, `ד״ן`, `ז״ן`, `ח״ן`, `ט״ן`), chapter numbers (`פ״ד` / `ספ״ד` in Kiddushin, `פ״ד` in Sanhedrin 53, `פ״י` in Shevuot 56), and `פ״ד מי״ב` (Avot 4:12) in entry 62's editorial note.
+- **References checked** against the local Sefaria corpus: Sotah 4a, Pirkei Avot 4:12.
+- **Wikisource diff:** Generated `data/batch-21-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
