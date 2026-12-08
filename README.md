@@ -1,0 +1,15 @@
+# Introduction to Avot
+
+Menaḥem ha-Meiri’s historical introduction to *Beit ha-Beḥirah* on *Avot*, also known as *Seder ha-Kabbalah*, in Hebrew and English.
+
+| Status | Extent |
+| --- | --- |
+| Collated and translated | Opening section, folios 1r–2r, 14 bilingual units |
+| Next section | The beginning of the chronological account |
+| Base witness | Berkeley copy of S. G. Stern’s Vienna 1854 edition |
+
+The Hebrew starts from [Wikisource revision 3073323](https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323) and is checked against the [Berkeley scan](https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq=19). The Harvard scan is a second copy of the same edition. Collation with Palagi’s Salonica 1821 edition is pending a legible witness. The English is by GPT (OpenAI), directed by Ezra Brand. Biblical numbering follows Sefaria.
+
+The source units and Wikisource change log are in the data folder. To build, run python 3.13 with scripts/build_site.py from the repository. The script uses the sibling openseforim-site checkout and pilot folio images in the sibling openseforim-scans repository. Run scripts/preview.py with Python 3.13 to preview the result.
+
+The Hebrew and English are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The page scans are marked public domain by HathiTrust.
