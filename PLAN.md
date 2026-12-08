@@ -81,3 +81,11 @@ Added `data/batch-18.json` (8 units, entries 103–137, folio 11v, Berkeley seq 
 - **Print peculiarities preserved and noted:** `קי״א` (111) printed for `קי״ז` (117) on Simeon the Righteous (`b18-06`); `באו׳ ך׳`, `ממנו וכ ולא`, and `שהעידו` in the long editorial note on `b18-04`.
 - **Editor's notes:** Translated inline with `[Stern’s editor]`, following section 17 (`batch-17.json`).
 - **Wikisource diff:** Saved Wikisource revision 3073323 to `data/wikisource-3073323.txt`, cross-checked `b18-04` (resolving `להרשב״ץ` and `הרמ״ל בה׳ ת״ת רפ״ז` in the small Rashi type), and generated `data/batch-18-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
+
+## Batch 19 (Seder Kodashim and Seder Toharot) · 08-Dec-2026 (Antigravity / Gemini)
+
+Added `data/batch-19.json` (8 units, entries 138–153, folios 11v–12r, Berkeley seqs 40–41), completing Meiri's catalogue of Tannaim in the Mishnah.
+
+- **Collation:** Baseline from `data/wikisource-3073323.txt` (lines 175–192), collated line by line against Harvard PDF seqs 40–41 and Berkeley `seq-040.png` / `seq-041.png`. Restored print readings including `יוסף ן׳ חנני`, `בהרי מכואר`, `דלעא`, `דפ״ק`, `פ״ג מ״ה` (Yadayim 3:5), `דורמסקים`, and `כל א׳ משניהם`.
+- **References checked** against the local Sefaria corpus: Zevachim 2a, Chullin 32a, Temurah 22b, Beitzah 32b, Keritot 25a, Tamid 30b, Mishnah Middot 2:6 (Stern cites 2:5), Mishnah Kinnim 3:6, Mishnah Tahorot 7:9, Mishnah Mikvaot 2:10, Mishnah Makhshirin 1:3, Mishnah Yadayim 3:5 & 4:3, Mishnah Oktzin 3:12, Mishnah Parah 3:5.
+- **Wikisource diff:** Generated `data/batch-19-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.

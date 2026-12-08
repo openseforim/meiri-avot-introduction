@@ -1,0 +1,115 @@
+[
+  {
+    "id": "b19-01",
+    "folio": "11v",
+    "scans": [
+      40
+    ],
+    "he": "במס׳ זבחים. קל״ח יוסף ן׳ חנני (רפ״ק ד״ב ע״א). קל״ט שמעון אחי עזריה (שם) והוא דודו של ר׳ אלעזר ן׳ עזריה.",
+    "en": "In Zevachim. 138. Yosef ben Ḥanani [ref: Zevachim 2a]. 139. Simeon brother of Azariah [ref: Zevachim 2a], who was the uncle of Rabbi Eleazar ben Azariah.",
+    "heading": {
+      "en": "Zevachim",
+      "he": "זבחים"
+    },
+    "note": "Stern prints יוסף ן׳ חנני (scan). Zevachim 2a reads Yose ben Ḥoni."
+  },
+  {
+    "id": "b19-02",
+    "folio": "12r",
+    "scans": [
+      41
+    ],
+    "he": "ובחולין. ק״מ ר׳ ישבב (דל״ב ע״א). ובתמורה. קמ״א ר׳ אלעזר ב״ר שמעון (דכ״ב ע״ב) (א״ה כבר הוזכר בביצה דל״ב ע״ב).",
+    "en": "In Chullin. 140. Rabbi Yeshevav [ref: Chullin 32a]. In Temurah. 141. Rabbi Eleazar son of Rabbi Simeon [ref: Temurah 22b]. [Stern’s editor] He was already mentioned in Beitzah [ref: Beitzah 32b].",
+    "heading": {
+      "en": "Chullin and Temurah",
+      "he": "חולין ותמורה"
+    },
+    "pageStart": {
+      "seq": 41,
+      "before": "ובחולין. ק״מ"
+    }
+  },
+  {
+    "id": "b19-03",
+    "folio": "12r",
+    "scans": [
+      41
+    ],
+    "he": "ובכריתות. קמ״ב בבא בן בוטא (דכ״ה ע״א) ולא שאמרו במשנה דבר משמו אלא שאמרו עליו שהיה מתנדב אשם תלוי בכל יום והוא מתלמידי שמאי. ובתמיד. קמ״ג רבי אלעזר ן׳ דגלאי (ד״ל ע״ב) ולא אמר דבר הלכה אלא שאמר עזים היו לבית אבא בהרי מכואר שהיו מתעטשות מריח פטום הקטור׳ ומאחר שקראהו רבי חכם היה.",
+    "en": "In Keritot. 142. Bava ben Buta [ref: Keritot 25a]. No ruling is reported in his name in the Mishnah; rather, they said of him that he would volunteer a suspensive guilt-offering every day, and he was one of the disciples of Shammai. In Tamid. 143. Rabbi Eleazar ben Diglai [ref: Tamid 30b]. He stated no halakhic ruling; rather, he said that his father’s household had goats in the mountains of Mikhvar that would sneeze from the fragrance of the compounding of the incense. Since the Mishnah calls him ‘Rabbi,’ he was a sage.",
+    "heading": {
+      "en": "Keritot and Tamid",
+      "he": "כריתות ותמיד"
+    }
+  },
+  {
+    "id": "b19-04",
+    "folio": "12r",
+    "scans": [
+      41
+    ],
+    "he": "ובמידות. קמ״ד אבא יוסף ן׳ חנן (פ״ב מ״ה). ובקנים קמ״ה שמעון ן׳ עקשיא (סו׳ פ״ג דכ״ה ע״א).",
+    "en": "In Middot. 144. Abba Yosef ben Ḥanan [ref: Mishnah Middot 2:6]. In Kinnim. 145. Simeon ben Akashya [ref: Mishnah Kinnim 3:6].",
+    "heading": {
+      "en": "Middot and Kinnim",
+      "he": "מידות וקנים"
+    },
+    "note": "Stern cites Middot 2:5 (scan); in Sefaria’s division, Abba Yose ben Ḥanan appears in Mishnah Middot 2:6. For Kinnim, Stern cites the end of chapter 3, folio 25a (its traditional Bavli pagination)."
+  },
+  {
+    "id": "b19-05",
+    "folio": "12r",
+    "scans": [
+      41
+    ],
+    "he": "באהלות. קמ״ו ר׳ אלעזר ן׳ עזריה (א״ה חזרתי ע״כ מס׳ הנז׳ ולא נזכר שם ר״א בן עזריה. כי אם ר׳ אליעזר וע״ק שכבר הזכירו ר׳ המחבר לעיל באות ז׳ וצ״י.). ובמס׳ טהרות. קמ״ז ר׳ אלעזר סתם (פ״ז מ״ט) וגדולי המחברים כתבוהו בשם ר״א ן׳ פיאבי (א״ה הוא הרמב״ם ז״ל בהקדמתו לס׳ זרעים בסו׳ שכתב דר״א ן׳ פיאבי לא נזכר כי אם במקום א׳ במס׳ טהרות ובגירסתנו היה ר״א ן׳ פילא ועמ״ש ר׳ המחבר לעיל ובמ״ש שם ע״ד הרמב״ם אלו.).",
+    "en": "In Oholot. 146. Rabbi Eleazar ben Azariah. [Stern’s editor] I went through that entire tractate and Rabbi Eleazar ben Azariah is not mentioned there, only Rabbi Eliezer; and it is even more difficult because our master the author already mentioned him above, at entry 7; this requires investigation. In Tahorot. 147. Rabbi Eleazar without qualification [ref: Mishnah Tahorot 7:9]. The greatest of the authors [Maimonides] wrote him down under the name Rabbi Eleazar ben Piavi. [Stern’s editor] This is Maimonides, of blessed memory, at the end of his introduction to Seder Zeraim, who wrote that Rabbi Eleazar ben Piavi is mentioned only in one place, in tractate Tahorot; in our text it reads Rabbi Eleazar ben Pila. See what our master the author wrote above and what I wrote there on these words of Maimonides.",
+    "heading": {
+      "en": "Seder Toharot: Oholot and Tahorot",
+      "he": "סדר טהרות · אהלות וטהרות"
+    }
+  },
+  {
+    "id": "b19-06",
+    "folio": "12r",
+    "scans": [
+      41
+    ],
+    "he": "ובמקואות. קמ״ח אבא אליעזר ן׳ דלעא (פ״ב מ״י). ובמכשירין. קמ״ט אבא יוסף אלקותרי איש טבעין (דפ״ק) (א״ה וגיר׳ היא אבא יוסף חלי קופרי איש טבעון):",
+    "en": "In Mikvaot. 148. Abba Eliezer ben Dela‘a [ref: Mishnah Mikvaot 2:10]. In Makhshirin. 149. Abba Yosef Alkotri of Tiv‘in [ref: Mishnah Makhshirin 1:3]. [Stern’s editor] Our reading is Abba Yosef Ḥali Kofri of Tiv‘on.",
+    "heading": {
+      "en": "Mikvaot and Makhshirin",
+      "he": "מקואות ומכשירין"
+    },
+    "note": "Stern prints דלעא (scan; Mishnah Mikvaot 2:10 reads Abba Eleazar ben Dol‘ai) and דפ״ק (for רפ״ק, beginning of chapter 1; Mishnah Makhshirin 1:3 reads Abba Yose Ḥali Kofri of Tiv‘on)."
+  },
+  {
+    "id": "b19-07",
+    "folio": "12r",
+    "scans": [
+      41
+    ],
+    "he": "ובידים. ק״ן יוחנן ן׳ ישוע ן׳ חמיו ש״ר עקיבא (פ״ג מ״ה). קנ״א רבי יוסי ן׳ דורמסקים (פ״ד מ״ג). ובעוקצין. קנ״ב ר׳ שמעון ן׳ חלפתא (בסו׳ המס׳).",
+    "en": "In Yadayim. 150. Yoḥanan ben Joshua, son of Rabbi Akiva’s father-in-law [ref: Mishnah Yadayim 3:5]. 151. Rabbi Yose ben Dormaskim [ref: Mishnah Yadayim 4:3]. In Uktzin. 152. Rabbi Simeon ben Ḥalafta [ref: Mishnah Oktzin 3:12].",
+    "heading": {
+      "en": "Yadayim and Uktzin",
+      "he": "ידים ועוקצין"
+    },
+    "note": "Stern prints דורמסקים (scan). Mishnah Yadayim 4:3 reads דורמסקית (Dormaskit, ‘of Damascus’)."
+  },
+  {
+    "id": "b19-08",
+    "folio": "12r",
+    "scans": [
+      41
+    ],
+    "he": "ובפרה. אליהועני ן׳ הקף (פ״ג מ״ה). קנ״ג חנמאל המצרי (שם) ולא נאמרה הלכה משמם אלא שנאמר עליהם שעשו כל א׳ משניהם פרה אחת.",
+    "en": "In Parah. Elyehoenai ben Ha-Kof [ref: Mishnah Parah 3:5]. 153. Ḥanamel the Egyptian [ref: Mishnah Parah 3:5]. No halakhic ruling is reported in their names; rather, it is said of them that each of the two prepared one red heifer.",
+    "heading": {
+      "en": "Parah",
+      "he": "פרה"
+    },
+    "note": "Stern gives no catalogue number to Elyehoenai ben Ha-Kof (scan; cf. b12-10), moving directly from 152 to 153."
+  }
+]

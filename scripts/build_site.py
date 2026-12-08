@@ -21,8 +21,8 @@ SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 # The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
-STATUS = "In progress · 22 of 36 pages, through Seder Nezikin in the Tannaim catalogue"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r", 30: "6v", 31: "7r", 32: "7v", 33: "8r", 34: "8v", 35: "9r", 36: "9v", 37: "10r", 38: "10v", 39: "11r", 40: "11v"}
+STATUS = "In progress · 23 of 36 pages, through Seder Toharot in the Tannaim catalogue"
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r", 30: "6v", 31: "7r", 32: "7v", 33: "8r", 34: "8v", 35: "9r", 36: "9v", 37: "10r", 38: "10v", 39: "11r", 40: "11v", 41: "12r"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
@@ -257,7 +257,12 @@ def main():
     }
     nashim = json.loads((data / "batch-17.json").read_text(encoding="utf-8-sig"))
     nezikin = json.loads((data / "batch-18.json").read_text(encoding="utf-8-sig"))
-    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral + tannaim + hillel + rulers + mishnah + catalogue + zeraim + moed + nashim + nezikin
+    kodashim = json.loads((data / "batch-19.json").read_text(encoding="utf-8-sig"))
+    kodashim_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in kodashim if "pageStart" in row
+    }
+    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral + tannaim + hillel + rulers + mishnah + catalogue + zeraim + moed + nashim + nezikin + kodashim
     ids = [row["id"] for row in rows]
     if not rows or len(set(ids)) != len(rows):
         raise ValueError("The pilot must have nonempty, uniquely identified rows.")
@@ -286,6 +291,7 @@ def main():
     copyfile(data / "batch-16-wikisource-changes.csv", DOCS / "batch-16-wikisource-changes.csv")
     copyfile(data / "batch-17-wikisource-changes.csv", DOCS / "batch-17-wikisource-changes.csv")
     copyfile(data / "batch-18-wikisource-changes.csv", DOCS / "batch-18-wikisource-changes.csv")
+    copyfile(data / "batch-19-wikisource-changes.csv", DOCS / "batch-19-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
@@ -315,10 +321,11 @@ def main():
 <li><a href="tannaim-in-moed.html">The Tannaim in Seder Moed</a></li>
 <li><a href="tannaim-in-nashim.html">The Tannaim in Seder Nashim</a></li>
 <li><a href="tannaim-in-nezikin.html">The Tannaim in Seder Nezikin</a></li>
+<li><a href="tannaim-in-kodashim-and-toharot.html">The Tannaim in Seder Kodashim and Seder Toharot</a></li>
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the history through the compilation of the Mishnah and the entries from Seder Zeraim through Seder Nezikin in Meiri’s catalogue of the Tannaim.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the history through the compilation of the Mishnah and all six orders in Meiri’s catalogue of the Tannaim.</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>
@@ -434,7 +441,14 @@ def main():
         nezikin, "tannaim-in-nezikin.html", "The Tannaim in Seder Nezikin", "11v",
         {}, "batch-18-wikisource-changes.csv",
         previous_page=("tannaim-in-nashim.html", "The Tannaim in Seder Nashim"),
+        next_page=("tannaim-in-kodashim-and-toharot.html", "The Tannaim in Seder Kodashim and Seder Toharot"),
         continued_folio=40, printed_heading="ומה שנתחדש בס׳ נזיקין",
+    )
+    render_section(
+        kodashim, "tannaim-in-kodashim-and-toharot.html", "The Tannaim in Seder Kodashim and Seder Toharot", "11v–12r",
+        kodashim_starts, "batch-19-wikisource-changes.csv",
+        previous_page=("tannaim-in-nezikin.html", "The Tannaim in Seder Nezikin"),
+        continued_folio=40, printed_heading="ומה שנתחדש בסדר קדשים",
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
@@ -456,7 +470,7 @@ def main():
         '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
         '<link rel="canonical" href="opening.html"><meta http-equiv="refresh" content="0; url=opening.html">'
         '<a href="opening.html">The opening section</a>', encoding="utf-8")
-    print(f"Built 18 reading pages with {len(rows)} bilingual rows.")
+    print(f"Built 19 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":
