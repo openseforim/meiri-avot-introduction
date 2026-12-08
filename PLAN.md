@@ -35,3 +35,15 @@ The local reader covers 14 bilingual sense units and contains ten textual and re
 - **Palagi’s notes.** The pilot puts the identifiable note in the apparatus linked from its passage. Stern retained selected annotations. A complete account of what Palagi wrote requires the Salonica copy.
 - **Title and slug.** The proposed public title is *Introduction to Avot*, with *Seder ha-Kabbalah* as the alternate title in descriptive material. The local slug is `meiri-avot-introduction`.
 - **Second edition.** Harvard and Berkeley are two copies of Vienna 1854. The pilot makes no claim to have established variants against Salonica 1821.
+
+## Review · 08-Dec-2026 (Claude)
+
+A review of the four published sections (39 units, ff. 1r–3v), after GPT's run.
+
+- **Scan resolution.** The Berkeley images in `openseforim-scans/scans/meiri-avot-introduction/berkeley-1854/` are the viewer's small images, about 600 × 967 px. That is too small to collate a dense Hebrew page with confidence. The Harvard PDF holds full-size images (about 2,024 × 3,700 px) of the same edition, with the line ends cut on some pages. **For the next sections, read the Hebrew on the Harvard images first, and use Berkeley for the cut line ends**, or get the full-size Berkeley images (HathiTrust: Download, this page, full size).
+- **Hebrew checked on the Harvard images:** eight lines with the doubtful readings (בעין האנושי, נמרוד, שאם כל זה, הלומד, והרואה ממנו and the lines beside them). All five readings stand as printed. Two small differences were corrected (ללידתינו in p14; מהכונ׳ in b03-06). The rest of the Hebrew was read for sense only, not letter by letter against the scan. The Harvard PDF's own text layer is too broken (cut line ends, lines out of order) for an automatic comparison.
+- **Probable misprints in Stern, now named in the notes:** בעין for במין (b02-01); עם for אם (b03-06), answered by אם לשנות האדם.
+- **References added,** each checked in the local corpus: Proverbs 23:9 (p07); Judges 2:7, the source of the plural ויעבדו (p10); II Samuel 14:13 (b03-01); Deuteronomy 32:29 (b03-02); Avodah Zarah 9a, the source of "fifty-two" and "two thousand" (b03-03, b03-04); Ezekiel 22:24 and Isaiah 9:4 (b04-02). The other references were read and look right; they were not all looked up again.
+- **Markup.** Sections 3–4 wrote references as plain brackets; they now carry the `ref: ` mark like sections 1–2 (`scripts/apply_review_claude_1.py`).
+- **Reader.** `pilot.html` is now `opening.html` (a redirect keeps the old address). The catalogue title has the author, like the other readers. The status gives the extent: 6 of 36 pages.
+- **Open:** the Salonica 1821 witness; the incomplete במעלת in p08 (the Harvard line end is cut there); a full letter-by-letter collation of ff. 1r–3v on full-size images.

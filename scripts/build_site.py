@@ -19,6 +19,8 @@ TITLE = "Menaḥem ha-Meiri’s Introduction to Avot"
 SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
+# The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
+STATUS = "In progress · 6 of 36 pages, to the giving of the Torah"
 FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
@@ -167,14 +169,14 @@ def main():
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
 <p class="sub" lang="he" dir="rtl">הקדמה למסכת אבות</p>
-<p class="meta">In progress · Through the giving of the Torah</p>
+<p class="meta">{STATUS}</p>
 </header>
 <article>
 <p>The opening of <i>Beit ha-Beḥirah</i> on <i>Avot</i> explains the tractate’s purpose and the reasons for tracing the transmission of its teachings.</p>
-<p><a class="cta" href="pilot.html">Read the opening section</a></p>
+<p><a class="cta" href="opening.html">Read the opening section</a></p>
 <nav class="os-toc" id="toc" aria-label="Contents">
 <ol>
-<li><a href="pilot.html">The opening section</a></li>
+<li><a href="opening.html">The opening section</a></li>
 <li><a href="adam-through-the-dispersion.html">Adam through the Dispersion</a></li>
 <li><a href="abraham.html">Abraham</a></li>
 <li><a href="isaac-to-sinai.html">From Isaac to Sinai</a></li>
@@ -188,14 +190,14 @@ def main():
 </article>""")
 
     render_section(
-        opening, "pilot.html", "The opening section", "1r–2r",
+        opening, "opening.html", "The opening section", "1r–2r",
         OPENING_PAGE_STARTS, "wikisource-changes.csv",
         next_page=("adam-through-the-dispersion.html", "Adam through the Dispersion"),
     )
     render_section(
         chronology, "adam-through-the-dispersion.html", "Adam through the Dispersion", "2r–2v",
         chronology_starts, "batch-02-wikisource-changes.csv",
-        previous_page=("pilot.html", "The opening section"), next_page=("abraham.html", "Abraham"),
+        previous_page=("opening.html", "The opening section"), next_page=("abraham.html", "Abraham"),
         continued_folio=21,
     )
     render_section(
@@ -211,9 +213,9 @@ def main():
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
-        "title": "Introduction to Avot", "title_he": "הקדמה למסכת אבות",
-        "author": "Menaḥem ha-Meiri", "status_label": "In progress · Through the giving of the Torah",
-        "start": "pilot.html", "start_label": "the opening section",
+        "title": "Menaḥem ha-Meiri, *Introduction to Avot*", "title_he": "הקדמה למסכת אבות",
+        "author": "Menaḥem ha-Meiri (1249 – about 1315)", "status_label": STATUS,
+        "start": "opening.html", "start_label": "the opening section",
         "summary": "Meiri’s account of the transmission of rabbinic learning, with a close English translation.",
         "base_edition": {"label": "Stern, Vienna 1854 (Berkeley copy)", "scan_url": SCAN_URL + "19"},
         "method": "Wikisource Hebrew collated against the Berkeley scan, with aligned English and source notes.",
@@ -224,6 +226,11 @@ def main():
     }
     (DOCS / "work.json").write_text(json.dumps(work, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     subprocess.run([sys.executable, str(SHARED / "tools" / "postbuild.py"), SLUG, str(DOCS)], check=True)
+    # The first section was published as pilot.html on 08-Dec-2026; keep that address working.
+    (DOCS / "pilot.html").write_text(
+        '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
+        '<link rel="canonical" href="opening.html"><meta http-equiv="refresh" content="0; url=opening.html">'
+        '<a href="opening.html">The opening section</a>', encoding="utf-8")
     print(f"Built 4 reading pages with {len(rows)} bilingual rows.")
 
 
