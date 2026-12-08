@@ -1,4 +1,4 @@
-"""Build the Meiri pilot with the shared Open Seforim post-build."""
+"""Build the Meiri reader with the shared Open Seforim post-build."""
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -19,9 +19,9 @@ TITLE = "Menaḥem ha-Meiri’s Introduction to Avot"
 SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r"}
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
-PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
+OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
 
 
@@ -48,43 +48,18 @@ def write_page(filename, title, body):
     (DOCS / filename).write_text(page, encoding="utf-8")
 
 
-def main():
-    rows = json.loads((ROOT / "data" / "units.json").read_text(encoding="utf-8-sig"))
-    ids = [row["id"] for row in rows]
-    if not rows or len(set(ids)) != len(rows):
-        raise ValueError("The pilot must have nonempty, uniquely identified rows.")
-    scan_numbers = list(dict.fromkeys(n for row in rows for n in row["scans"]))
-    if scan_numbers != list(FOLIOS):
-        raise ValueError("Missing or out-of-order scan anchors.")
-    (DOCS / "scans").mkdir(parents=True, exist_ok=True)
-    for number in scan_numbers:
-        name = f"seq-{number:03}.png"
-        copyfile(SCANS / name, DOCS / "scans" / name)
-    copyfile(ROOT / "data" / "wikimedia-changes.csv", DOCS / "wikisource-changes.csv")
-
-    bylines = f"""<p class="meta">Hebrew based on the <a href="{escape(WIKI)}">Wikisource transcription, revision 3073323</a>, collated against Stern’s Vienna 1854 edition and licensed <a href="{LICENSE}" rel="license">CC BY-SA 4.0</a>.</p>
+BYLINES = f"""<p class="meta">Hebrew based on the <a href="{escape(WIKI)}">Wikisource transcription, revision 3073323</a>, collated against Stern’s Vienna 1854 edition and licensed <a href="{LICENSE}" rel="license">CC BY-SA 4.0</a>.</p>
 <p class="meta">English translation by GPT (OpenAI), directed by Ezra Brand. Verse numbers follow Sefaria.</p>"""
-    write_page("index.html", TITLE, f"""<header class="home">
-<h1>{TITLE}</h1>
-<p class="sub" lang="he" dir="rtl">הקדמה למסכת אבות</p>
-<p class="meta">Pilot · Opening section, ff. 1r–2r</p>
-</header>
-<article>
-<p>The opening of <i>Beit ha-Beḥirah</i> on <i>Avot</i> explains the tractate’s purpose and the reasons for tracing the transmission of its teachings.</p>
-<p id="toc"><a class="cta" href="pilot.html">Read the opening section</a></p>
-<details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The pilot stops before Meiri begins his chronological narrative.</p>
-{bylines}
-<p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
-</details>
-</article>""")
 
+
+def render_section(rows, filename, heading, extent, page_starts, changes, *,
+                   previous_page=None, next_page=None, continued_folio=None):
     blocks, notes, marked = [], [], set()
-    for row in rows:
+    for line, row in enumerate(rows, 1):
         key = row["id"]
         label = f"{key}, f. {row['folio']}"
         hebrew = escape(row["he"])
-        for number, (unit, first_words) in PAGE_STARTS.items():
+        for number, (unit, first_words) in page_starts.items():
             if unit != key:
                 continue
             if number not in row["scans"] or row["he"].count(first_words) != 1:
@@ -108,16 +83,29 @@ def main():
             )
         blocks.append(
             f'<div class="row" id="{key}" data-label="{label}">'
-            f'<a class="ln" href="#{key}" aria-label="Link to {label}">{key[1:]}</a>'
+            f'<a class="ln" href="#{key}" aria-label="Link to {label}">{line:02}</a>'
             f'<p class="he" lang="he" dir="rtl">{hebrew}</p>'
             f'<p class="en">{italic(row["en"])}{ref}{note_link}</p></div>'
         )
-    if set(FOLIOS) != marked:
+    if set(page_starts) != marked:
         raise ValueError("Missing exact folio markers.")
-    write_page("pilot.html", f"Opening section · {TITLE}", f"""<header class="chapter">
-<nav class="crumb"><a href="index.html">Introduction to Avot</a></nav>
-<h1>The opening section</h1>
-<p class="meta">Pilot · Vienna 1854, ff. 1r–2r</p>
+    navigation = ""
+    if previous_page:
+        href, label = previous_page
+        navigation += f'<a href="{href}" rel="prev">← {escape(label)}</a> '
+    if next_page:
+        href, label = next_page
+        navigation += f'<a href="{href}" rel="next">{escape(label)} →</a>'
+    continued = ""
+    if continued_folio:
+        continued = (
+            f' <a class="scanlink" data-scan-img="scans/seq-{continued_folio:03}.png" '
+            f'href="{escape(SCAN_URL + str(continued_folio))}">f. {FOLIOS[continued_folio]} (continued)</a>'
+        )
+    write_page(filename, f"{heading} · {TITLE}", f"""<header class="chapter">
+<nav class="crumb"><span><a href="index.html">Contents</a></span><span class="pn">{navigation}</span></nav>
+<h1>{escape(heading)}</h1>
+<p class="meta">Vienna 1854, ff. {extent}{continued}</p>
 </header>
 <main>
 {chr(10).join(blocks)}
@@ -125,25 +113,81 @@ def main():
 <footer id="notes">
 <h2>Text and reference notes</h2>
 <ol class="notes">{chr(10).join(notes)}</ol>
-{bylines}
-<p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
+<nav class="crumb"><span><a href="index.html">Contents</a></span><span class="pn">{navigation}</span></nav>
+{BYLINES}
+<p><a href="{changes}">Changes to the Wikisource transcription (CSV)</a></p>
 </footer>""")
+
+
+def main():
+    data = ROOT / "data"
+    opening = json.loads((data / "units.json").read_text(encoding="utf-8-sig"))
+    chronology = json.loads((data / "batch-02.json").read_text(encoding="utf-8-sig"))
+    chronology_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in chronology if "pageStart" in row
+    }
+    rows = opening + chronology
+    ids = [row["id"] for row in rows]
+    if not rows or len(set(ids)) != len(rows):
+        raise ValueError("The pilot must have nonempty, uniquely identified rows.")
+    scan_numbers = list(dict.fromkeys(n for row in rows for n in row["scans"]))
+    if scan_numbers != list(FOLIOS):
+        raise ValueError("Missing or out-of-order scan anchors.")
+    (DOCS / "scans").mkdir(parents=True, exist_ok=True)
+    for number in scan_numbers:
+        name = f"seq-{number:03}.png"
+        copyfile(SCANS / name, DOCS / "scans" / name)
+    copyfile(data / "wikimedia-changes.csv", DOCS / "wikisource-changes.csv")
+    copyfile(data / "batch-02-wikisource-changes.csv", DOCS / "batch-02-wikisource-changes.csv")
+
+    write_page("index.html", TITLE, f"""<header class="home">
+<h1>{TITLE}</h1>
+<p class="sub" lang="he" dir="rtl">הקדמה למסכת אבות</p>
+<p class="meta">In progress · Through the generations before Abraham</p>
+</header>
+<article>
+<p>The opening of <i>Beit ha-Beḥirah</i> on <i>Avot</i> explains the tractate’s purpose and the reasons for tracing the transmission of its teachings.</p>
+<p><a class="cta" href="pilot.html">Read the opening section</a></p>
+<nav class="os-toc" id="toc" aria-label="Contents">
+<ol>
+<li><a href="pilot.html">The opening section</a></li>
+<li><a href="adam-through-the-dispersion.html">Adam through the Dispersion</a></li>
+</ol>
+</nav>
+<details class="os-edition"><summary>About this edition</summary>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through the generations before Abraham.</p>
+{BYLINES}
+<p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
+</details>
+</article>""")
+
+    render_section(
+        opening, "pilot.html", "The opening section", "1r–2r",
+        OPENING_PAGE_STARTS, "wikisource-changes.csv",
+        next_page=("adam-through-the-dispersion.html", "Adam through the Dispersion"),
+    )
+    render_section(
+        chronology, "adam-through-the-dispersion.html", "Adam through the Dispersion", "2r–2v",
+        chronology_starts, "batch-02-wikisource-changes.csv",
+        previous_page=("pilot.html", "The opening section"), continued_folio=21,
+    )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
         "title": "Introduction to Avot", "title_he": "הקדמה למסכת אבות",
-        "author": "Menaḥem ha-Meiri", "status_label": "Pilot · Opening section",
+        "author": "Menaḥem ha-Meiri", "status_label": "In progress · Through the generations before Abraham",
         "start": "pilot.html", "start_label": "the opening section",
         "summary": "Meiri’s account of the transmission of rabbinic learning, with a close English translation.",
         "base_edition": {"label": "Stern, Vienna 1854 (Berkeley copy)", "scan_url": SCAN_URL + "19"},
         "method": "Wikisource Hebrew collated against the Berkeley scan, with aligned English and source notes.",
-        "cite": "Menaḥem ha-Meiri, Introduction to Avot, Open Seforim pilot, ed. Ezra Brand",
+        "cite": "Menaḥem ha-Meiri, Introduction to Avot, Open Seforim, ed. Ezra Brand",
         "url": f"https://openseforim.org/{SLUG}/",
         "repo": f"https://github.com/openseforim/{SLUG}",
         "licence": {"name": "CC BY-SA 4.0", "url": LICENSE},
     }
     (DOCS / "work.json").write_text(json.dumps(work, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     subprocess.run([sys.executable, str(SHARED / "tools" / "postbuild.py"), SLUG, str(DOCS)], check=True)
-    print(f"Built {len(rows)} bilingual rows, {len(marked)} scan anchors, and {len(notes)} notes.")
+    print(f"Built 2 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":

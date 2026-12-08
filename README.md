@@ -5,7 +5,7 @@ Menaḥem ha-Meiri’s historical introduction to *Beit ha-Beḥirah* on *Avot*,
 | Status | Extent |
 | --- | --- |
 | Collated and translated | Opening section, folios 1r–2r, 14 bilingual units |
-| Next section | The beginning of the chronological account |
+| Collated and translated | Adam through the Dispersion, folios 2r–2v, 9 bilingual units |
 | Base witness | Berkeley copy of S. G. Stern’s Vienna 1854 edition |
 
 The Hebrew starts from [Wikisource revision 3073323](https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323) and is checked against the [Berkeley scan](https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq=19). The Harvard scan is a second copy of the same edition. Collation with Palagi’s Salonica 1821 edition is pending a legible witness. The English is by GPT (OpenAI), directed by Ezra Brand. Biblical numbering follows Sefaria.
