@@ -126,11 +126,11 @@ def write_page(filename, title, body):
 
 
 BYLINES = f"""<p class="meta">Hebrew based on the <a href="{escape(WIKI)}">Wikisource transcription, revision 3073323</a>, collated against Stern’s Vienna 1854 edition (with <a href="{escape(ALHATORAH)}">AlHaTorah’s Meiri on Avot</a> noted as a comparison witness) and licensed <a href="{LICENSE}" rel="license">CC BY-SA 4.0</a>.</p>
-<p class="meta">English translation by GPT (OpenAI; sections 1–17, reviewed by Claude) and Gemini 4 Argon (Google; sections 18 onward), directed by Ezra Brand. Verse numbers follow Sefaria. Bracketed CE and BCE ranges give the equivalent civil years in the traditional Hebrew calendar.</p>"""
+<p class="meta">English translation by GPT (OpenAI; sections 1–17, reviewed by Claude) and Gemini 4 Neon Medium (Google; sections 18 onward), directed by Ezra Brand. Verse numbers follow Sefaria. Bracketed CE and BCE ranges give the equivalent civil years in the traditional Hebrew calendar.</p>"""
 
 
 def render_section(rows, filename, heading, extent, page_starts, changes, *,
-                   previous_page=None, next_page=None, continued_folio=None, printed_heading=None):
+                   previous_page=None, next_page=None, continued_folio=None, printed_heading=None, starts_at_folio_top=False):
     blocks, notes, marked = [], [], set()
     for line, row in enumerate(rows, 1):
         key = row["id"]
@@ -183,9 +183,10 @@ def render_section(rows, filename, heading, extent, page_starts, changes, *,
         navigation += f'<a href="{href}" rel="next">{escape(label)} →</a>'
     continued = ""
     if continued_folio:
+        continuation = '' if starts_at_folio_top else ' (continued)'
         continued = (
             f' <a class="scanlink" data-scan-img="scans/seq-{continued_folio:03}.png" '
-            f'href="{escape(SCAN_URL + str(continued_folio))}">f. {FOLIOS[continued_folio]} (continued)</a>'
+            f'href="{escape(SCAN_URL + str(continued_folio))}">f. {FOLIOS[continued_folio]}{continuation}</a>'
         )
     source_heading = (
         f'<p class="title-he" lang="he" dir="rtl">{escape(printed_heading)}</p>\n' if printed_heading else ""
@@ -521,7 +522,7 @@ def main():
         {}, "batch-18-wikisource-changes.csv",
         previous_page=("tannaim-in-nashim.html", "The Tannaim in Seder Nashim"),
         next_page=("tannaim-in-kodashim-and-toharot.html", "The Tannaim in Seder Kodashim and Seder Toharot"),
-        continued_folio=40, printed_heading="ומה שנתחדש בס׳ נזיקין",
+        continued_folio=40, printed_heading="ומה שנתחדש בס׳ נזיקין", starts_at_folio_top=True,
     )
     render_section(
         kodashim, "tannaim-in-kodashim-and-toharot.html", "The Tannaim in Seder Kodashim and Seder Toharot", "11v–12r",
