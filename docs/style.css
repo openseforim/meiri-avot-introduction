@@ -123,3 +123,7 @@ header.home { max-width: 760px; }
   color: inherit;
   font: inherit;
 }
+.row .he .editor-note-he {
+  color: var(--muted);
+  font-size: .82em;
+}

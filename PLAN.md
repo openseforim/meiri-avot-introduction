@@ -105,3 +105,9 @@ Added `data/batch-21.json` (7 units, entries 41–65, folios 12v–13r, Berkeley
 - **Collation:** Baseline from `data/wikisource-3073323.txt` (lines 238–264), collated line by line against Harvard PDF seqs 42–43 and Berkeley `seq-042.png` / `seq-043.png`. Confirmed Stern omits entry 43 (Ketubot, supplied in Wikisource); preserved Stern's reversed numerals (`ב״ן`, `ג״ן`, `ד״ן`, `ז״ן`, `ח״ן`, `ט״ן`), chapter numbers (`פ״ד` / `ספ״ד` in Kiddushin, `פ״ד` in Sanhedrin 53, `פ״י` in Shevuot 56), and `פ״ד מי״ב` (Avot 4:12) in entry 62's editorial note.
 - **References checked** against the local Sefaria corpus: Sotah 4a, Pirkei Avot 4:12.
 - **Wikisource diff:** Generated `data/batch-21-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
+
+## Editorial rule for Stern's editor's notes · 08-Dec-2026 (owner decision)
+
+Per Ezra Brand's decision, Stern's parenthetical editorial notes (`א״ה …`) are separated from Meiri's text:
+- **English:** Moved out of the main English reading line into the bottom numbered footnotes (`note`) for batches 18–21 and all subsequent batches (`build_site.py` now renders `[ref: …]` links inside `note`).
+- **Hebrew:** Retained verbatim in the base-witness text, but automatically styled in smaller muted type (`.editor-note-he` in `docs/style.css`) across all pages to mirror Stern's small Rashi type.

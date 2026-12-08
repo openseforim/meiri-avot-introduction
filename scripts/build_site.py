@@ -66,6 +66,32 @@ def citation_links(text):
     return "; ".join(links)
 
 
+def style_editor_notes_he(text):
+    """Wrap Stern's (א״ה ...) editorial parentheticals in a muted smaller span."""
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if text[i] == "(" and (text.startswith("(א״ה", i) or text.startswith('(א&quot;ה', i)):
+            depth = 0
+            j = i
+            while j < n:
+                if text[j] == "(":
+                    depth += 1
+                elif text[j] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        j += 1
+                        break
+                j += 1
+            out.append(f'<span class="editor-note-he">{text[i:j]}</span>')
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
 def render_translation(text):
     parts = re.split(r"(\[[^\[\]\n]+\])", text)
     rendered = []
@@ -122,13 +148,14 @@ def render_section(rows, filename, heading, extent, page_starts, changes, *,
             )
             hebrew = hebrew.replace(escape(first_words), marker + escape(first_words), 1)
             marked.add(number)
+        hebrew = style_editor_notes_he(hebrew)
         note_link = ""
         if row.get("note"):
             number = len(notes) + 1
             note_link = f' <a class="warn" href="#note-{key}" aria-label="Note {number}">[{number}]</a>'
             notes.append(
                 f'<li id="note-{key}" data-label="{label}"><a href="#{key}">f. {row["folio"]}</a> '
-                f'{italic(row["note"])}</li>'
+                f'{render_translation(row["note"])}</li>'
             )
         subdivision = row.get("heading")
         if subdivision:
