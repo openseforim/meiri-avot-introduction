@@ -89,3 +89,11 @@ Added `data/batch-19.json` (8 units, entries 138–153, folios 11v–12r, Berkel
 - **Collation:** Baseline from `data/wikisource-3073323.txt` (lines 175–192), collated line by line against Harvard PDF seqs 40–41 and Berkeley `seq-040.png` / `seq-041.png`. Restored print readings including `יוסף ן׳ חנני`, `בהרי מכואר`, `דלעא`, `דפ״ק`, `פ״ג מ״ה` (Yadayim 3:5), `דורמסקים`, and `כל א׳ משניהם`.
 - **References checked** against the local Sefaria corpus: Zevachim 2a, Chullin 32a, Temurah 22b, Beitzah 32b, Keritot 25a, Tamid 30b, Mishnah Middot 2:6 (Stern cites 2:5), Mishnah Kinnim 3:6, Mishnah Tahorot 7:9, Mishnah Mikvaot 2:10, Mishnah Makhshirin 1:3, Mishnah Yadayim 3:5 & 4:3, Mishnah Oktzin 3:12, Mishnah Parah 3:5.
 - **Wikisource diff:** Generated `data/batch-19-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
+
+## Batch 20 (Tannaim in Baraitot: Zeraim and Moed) · 08-Dec-2026 (Antigravity / Gemini)
+
+Added `data/batch-20.json` (9 units, introductory paragraph + entries 1–40, folios 12r–12v, Berkeley seqs 41–42).
+
+- **Collation:** Baseline from `data/wikisource-3073323.txt` (lines 193–236), collated line by line against Harvard PDF seqs 41–42 and Berkeley `seq-041.png` / `seq-042.png`. Restored print readings including `פ״ד` (R. Mona), `דוסאי (פ״ג)`, `איסי הבבלי`, `שיניה`, `פ״ג` (printed for `כ״ג`, entry 23), `ג״ל` (reversed for `ל״ג`, entry 33), `ספי״ו`, `אבקולס`, `ר׳ יוחנן בן אליעזר ן׳ קוסריון`, and `סב״פ` (transposed for `ספ״ב`).
+- **References checked** against the local Sefaria corpus: Shabbat 134a, Horayot 13b, Gittin 65b, Sukkah 27b.
+- **Wikisource diff:** Generated `data/batch-20-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
