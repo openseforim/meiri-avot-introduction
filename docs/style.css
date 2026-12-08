@@ -127,3 +127,6 @@ header.home { max-width: 760px; }
   color: var(--muted);
   font-size: .82em;
 }
+.subhead { margin: 1.8em 0 .5em; }
+.subhead-he { font-family: "Noto Serif Hebrew", serif; font-size: 1.3rem; font-weight: 600; text-align: right; margin: 0 0 .15em; line-height: 1.35; }
+.subhead-en { font-size: 1.15rem; font-weight: 600; text-align: left; margin: 0; line-height: 1.35; }

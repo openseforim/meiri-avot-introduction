@@ -161,8 +161,10 @@ def render_section(rows, filename, heading, extent, page_starts, changes, *,
         subdivision = row.get("heading")
         if subdivision:
             blocks.append(
-                f'<h2>{escape(subdivision["en"])} · '
-                f'<span lang="he" dir="rtl">{escape(subdivision["he"])}</span></h2>'
+                f'<div class="subhead">'
+                f'<h2 class="subhead-he" lang="he" dir="rtl">{escape(subdivision["he"])}</h2>'
+                f'<h2 class="subhead-en">{escape(subdivision["en"])}</h2>'
+                f'</div>'
             )
         blocks.append(
             f'<div class="row" id="{key}" data-label="{label}">'
@@ -186,15 +188,15 @@ def render_section(rows, filename, heading, extent, page_starts, changes, *,
             f'href="{escape(SCAN_URL + str(continued_folio))}">f. {FOLIOS[continued_folio]} (continued)</a>'
         )
     source_heading = (
-        f'<h2 lang="he" dir="rtl">{escape(printed_heading)}</h2>' if printed_heading else ""
+        f'<p class="title-he" lang="he" dir="rtl">{escape(printed_heading)}</p>\n' if printed_heading else ""
     )
     write_page(filename, f"{heading} · {TITLE}", f"""<header class="chapter">
 <nav class="crumb"><span><a href="index.html">Contents</a></span><span class="pn">{navigation}</span></nav>
-<h1>{escape(heading)}</h1>
+{source_heading}<h1>{escape(heading)}</h1>
 <p class="meta">Vienna 1854, {"ff." if "–" in extent else "f."} {extent}{continued}</p>
 </header>
 <main>
-{source_heading}{chr(10).join(blocks)}
+{chr(10).join(blocks)}
 </main>
 <footer id="notes">
 <h2>Text and reference notes</h2>
@@ -364,8 +366,8 @@ def main():
     copyfile(data / "batch-26-wikisource-changes.csv", DOCS / "batch-26-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
+<p class="title-he" lang="he" dir="rtl">הקדמה למסכת אבות</p>
 <h1>{TITLE}</h1>
-<p class="sub" lang="he" dir="rtl">הקדמה למסכת אבות</p>
 <p class="meta">{STATUS}</p>
 </header>
 <article>
