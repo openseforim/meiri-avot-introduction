@@ -21,8 +21,8 @@ SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 # The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
-STATUS = "In progress · 10 of 36 pages, through Simeon the Just"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v"}
+STATUS = "In progress · 11 of 36 pages, through Simeon the Just"
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
@@ -204,7 +204,12 @@ def main():
         row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
         for row in ezra if "pageStart" in row
     }
-    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra
+    oral = json.loads((data / "batch-09.json").read_text(encoding="utf-8-sig"))
+    oral_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in oral if "pageStart" in row
+    }
+    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral
     ids = [row["id"] for row in rows]
     if not rows or len(set(ids)) != len(rows):
         raise ValueError("The pilot must have nonempty, uniquely identified rows.")
@@ -223,6 +228,7 @@ def main():
     copyfile(data / "batch-06-wikisource-changes.csv", DOCS / "batch-06-wikisource-changes.csv")
     copyfile(data / "batch-07-wikisource-changes.csv", DOCS / "batch-07-wikisource-changes.csv")
     copyfile(data / "batch-08-wikisource-changes.csv", DOCS / "batch-08-wikisource-changes.csv")
+    copyfile(data / "batch-09-wikisource-changes.csv", DOCS / "batch-09-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
@@ -242,10 +248,11 @@ def main():
 <li><a href="moses-to-joshua.html">From Moses to Joshua</a></li>
 <li><a href="judges-and-first-temple.html">The Judges and the First Temple</a></li>
 <li><a href="ezra-and-great-assembly.html">Ezra and the Great Assembly</a></li>
+<li><a href="oral-transmission.html">Oral Transmission and the First Records</a></li>
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through Simeon the Just.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate and the chronology through Simeon the Just and Meiri’s account of how the sages began to write down oral teachings.</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>
@@ -295,7 +302,13 @@ def main():
     render_section(
         ezra, "ezra-and-great-assembly.html", "Ezra and the Great Assembly", "5r–5v",
         ezra_starts, "batch-08-wikisource-changes.csv",
-        previous_page=("judges-and-first-temple.html", "The Judges and the First Temple"), continued_folio=27,
+        previous_page=("judges-and-first-temple.html", "The Judges and the First Temple"),
+        next_page=("oral-transmission.html", "Oral Transmission and the First Records"), continued_folio=27,
+    )
+    render_section(
+        oral, "oral-transmission.html", "Oral Transmission and the First Records", "5v–6r",
+        oral_starts, "batch-09-wikisource-changes.csv",
+        previous_page=("ezra-and-great-assembly.html", "Ezra and the Great Assembly"), continued_folio=28,
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
@@ -317,7 +330,7 @@ def main():
         '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
         '<link rel="canonical" href="opening.html"><meta http-equiv="refresh" content="0; url=opening.html">'
         '<a href="opening.html">The opening section</a>', encoding="utf-8")
-    print(f"Built 8 reading pages with {len(rows)} bilingual rows.")
+    print(f"Built 9 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":
