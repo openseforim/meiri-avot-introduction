@@ -148,3 +148,11 @@ Added `data/batch-25.json` (3 units, folios 16r–16v, Berkeley seqs 49–50).
 - **Collation:** Collated against Harvard PDF seqs 49–50 and Berkeley `seq-049.png` / `seq-050.png`. Preserved Stern's `סיירא`, `ענן ושמואל`, `לארץ ספרד`, dittography on R. Sherira, `ועיניו רואות גדול`, and `מע׳ ס׳` in the editorial note on Saadia.
 - **References checked:** Job 7:9.
 - **Wikisource diff:** Generated `data/batch-25-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
+
+## Batch 26 (The Rabbanim and Colophon) · 08-Dec-2026 (Gemini 4 Argon)
+
+Added `data/batch-26.json` (10 units, folios 16v–18v, Berkeley seqs 50–54), completing all 36 pages (ff. 1r–18v) of Meiri's *Introduction to Avot*.
+
+- **Collation:** Collated against Harvard PDF seq 50 and Berkeley `seq-050.png`–`seq-054.png` (Harvard PDF ends mid-section before seq 51, per `SOURCES.md`). Preserved Stern's `אביותום`, `מאוסר (מעושה)`, `בסימן של אותה שנה`, `תתפ״ג`, `מרגטינבור״ק`, `אדוני רבי מו״הר` (without Wikisource's `סיני ועוקר הרים`), and `(החמישי) [הששי]` in the colophon.
+- **References checked:** Exodus 33:11, Isaiah 11:9, Psalms 144:14, Proverbs 30:29, Genesis 9:19, Jeremiah 3:14, Job 11:9, Proverbs 8:9, Job 28:11, Psalms 48:3, Joshua 10:13, Song of Songs 2:8, Ezekiel 17:8, Isaiah 59:20, Zechariah 3:7.
+- **Wikisource diff:** Generated `data/batch-26-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.

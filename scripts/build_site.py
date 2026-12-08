@@ -22,8 +22,8 @@ WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/א
 ALHATORAH = "https://mishna.alhatorah.org/Dual/Meiri/Avot/0"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 # The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
-STATUS = "In progress · 32 of 36 pages, through the Geonim"
-FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r", 30: "6v", 31: "7r", 32: "7v", 33: "8r", 34: "8v", 35: "9r", 36: "9v", 37: "10r", 38: "10v", 39: "11r", 40: "11v", 41: "12r", 42: "12v", 43: "13r", 44: "13v", 45: "14r", 46: "14v", 47: "15r", 48: "15v", 49: "16r", 50: "16v"}
+STATUS = "Complete · all 36 pages (ff. 1r–18v), through the Rabbanim and colophon"
+FOLIOS = {19: "1r", 20: "1v", 21: "2r", 22: "2v", 23: "3r", 24: "3v", 25: "4r", 26: "4v", 27: "5r", 28: "5v", 29: "6r", 30: "6v", 31: "7r", 32: "7v", 33: "8r", 34: "8v", 35: "9r", 36: "9v", 37: "10r", 38: "10v", 39: "11r", 40: "11v", 41: "12r", 42: "12v", 43: "13r", 44: "13v", 45: "14r", 46: "14v", 47: "15r", 48: "15v", 49: "16r", 50: "16v", 51: "17r", 52: "17v", 53: "18r", 54: "18v"}
 # The exact first words on each scan, confirmed on the Berkeley copy.
 OPENING_PAGE_STARTS = {19: ("p01", "אמר מנחם"), 20: ("p05", "אשי בתלמוד"), 21: ("p11", "מצרים אלא")}
 escape = html.escape
@@ -320,7 +320,12 @@ def main():
         row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
         for row in geonim if "pageStart" in row
     }
-    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral + tannaim + hillel + rulers + mishnah + catalogue + zeraim + moed + nashim + nezikin + kodashim + baraitot_zm + baraitot_nnk + baraitot_toharot + mishnah_and_baraitot + amoraim + geonim
+    rabbanim = json.loads((data / "batch-26.json").read_text(encoding="utf-8-sig"))
+    rabbanim_starts = {
+        row["pageStart"]["seq"]: (row["id"], row["pageStart"]["before"])
+        for row in rabbanim if "pageStart" in row
+    }
+    rows = opening + chronology + abraham + moses + prophecy + joshua + temple + ezra + oral + tannaim + hillel + rulers + mishnah + catalogue + zeraim + moed + nashim + nezikin + kodashim + baraitot_zm + baraitot_nnk + baraitot_toharot + mishnah_and_baraitot + amoraim + geonim + rabbanim
     ids = [row["id"] for row in rows]
     if not rows or len(set(ids)) != len(rows):
         raise ValueError("The pilot must have nonempty, uniquely identified rows.")
@@ -356,6 +361,7 @@ def main():
     copyfile(data / "batch-23-wikisource-changes.csv", DOCS / "batch-23-wikisource-changes.csv")
     copyfile(data / "batch-24-wikisource-changes.csv", DOCS / "batch-24-wikisource-changes.csv")
     copyfile(data / "batch-25-wikisource-changes.csv", DOCS / "batch-25-wikisource-changes.csv")
+    copyfile(data / "batch-26-wikisource-changes.csv", DOCS / "batch-26-wikisource-changes.csv")
 
     write_page("index.html", TITLE, f"""<header class="home">
 <h1>{TITLE}</h1>
@@ -392,10 +398,11 @@ def main():
 <li><a href="other-baraitot-and-mishnah.html">Other Baraitot, the Mishnah, and the Transition to the Amoraim</a></li>
 <li><a href="amoraim-and-savoraim.html">The Amoraim and the Savoraim</a></li>
 <li><a href="the-geonim.html">The Geonim</a></li>
+<li><a href="the-rabbanim-and-colophon.html">The Rabbanim and Colophon</a></li>
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition, and the text is also available on <a href="{escape(ALHATORAH)}">AlHaTorah</a> as a comparison witness. The current edition covers Meiri’s explanation of the tractate and the history through the Mishnah, Baraitot, Amoraim, Savoraim, and Geonim.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition, and the text is also available on <a href="{escape(ALHATORAH)}">AlHaTorah</a> as a comparison witness. This edition covers the entire historical introduction (all 36 pages, ff. 1r–18v), from Meiri’s opening rationale through the Tannaim, Amoraim, Savoraim, Geonim, and Rabbanim down to Meiri’s own day (1300 CE).</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>
@@ -560,7 +567,14 @@ def main():
         geonim, "the-geonim.html", "The Geonim", "16r–16v",
         geonim_starts, "batch-25-wikisource-changes.csv",
         previous_page=("amoraim-and-savoraim.html", "The Amoraim and the Savoraim"),
+        next_page=("the-rabbanim-and-colophon.html", "The Rabbanim and Colophon"),
         continued_folio=49, printed_heading="סדר הגאונים",
+    )
+    render_section(
+        rabbanim, "the-rabbanim-and-colophon.html", "The Rabbanim and Colophon", "16v–18v",
+        rabbanim_starts, "batch-26-wikisource-changes.csv",
+        previous_page=("the-geonim.html", "The Geonim"),
+        continued_folio=50, printed_heading="סדר הרבנים",
     )
     work = {
         "schema": 1, "slug": SLUG, "order": 0, "kind": "translation",
@@ -582,7 +596,7 @@ def main():
         '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
         '<link rel="canonical" href="opening.html"><meta http-equiv="refresh" content="0; url=opening.html">'
         '<a href="opening.html">The opening section</a>', encoding="utf-8")
-    print(f"Built 25 reading pages with {len(rows)} bilingual rows.")
+    print(f"Built 26 reading pages with {len(rows)} bilingual rows.")
 
 
 if __name__ == "__main__":
