@@ -19,6 +19,7 @@ SLUG = "meiri-avot-introduction"
 TITLE = "Menaḥem ha-Meiri’s Introduction to Avot"
 SCAN_URL = "https://babel.hathitrust.org/cgi/pt?id=uc1.a0000013912&seq="
 WIKI = "https://he.wikisource.org/w/index.php?title=מאירי_על_הש%22ס/אבות/פתיחה&oldid=3073323"
+ALHATORAH = "https://mishna.alhatorah.org/Dual/Meiri/Avot/0"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 # The introduction is 36 pages in Stern (ff. 1r-18v, Berkeley sequences 19-54).
 STATUS = "In progress · 25 of 36 pages, through Seder Kodashim in the Baraitot Tannaim catalogue"
@@ -124,8 +125,8 @@ def write_page(filename, title, body):
     (DOCS / filename).write_text(page, encoding="utf-8")
 
 
-BYLINES = f"""<p class="meta">Hebrew based on the <a href="{escape(WIKI)}">Wikisource transcription, revision 3073323</a>, collated against Stern’s Vienna 1854 edition and licensed <a href="{LICENSE}" rel="license">CC BY-SA 4.0</a>.</p>
-<p class="meta">English translation by GPT (OpenAI), directed by Ezra Brand. Verse numbers follow Sefaria. Bracketed CE and BCE ranges give the equivalent civil years in the traditional Hebrew calendar.</p>"""
+BYLINES = f"""<p class="meta">Hebrew based on the <a href="{escape(WIKI)}">Wikisource transcription, revision 3073323</a>, collated against Stern’s Vienna 1854 edition (with <a href="{escape(ALHATORAH)}">AlHaTorah’s Meiri on Avot</a> noted as a comparison witness) and licensed <a href="{LICENSE}" rel="license">CC BY-SA 4.0</a>.</p>
+<p class="meta">English translation by GPT (OpenAI; sections 1–17, reviewed by Claude) and Gemini 4 Argon (Google; sections 18 onward), directed by Ezra Brand. Verse numbers follow Sefaria. Bracketed CE and BCE ranges give the equivalent civil years in the traditional Hebrew calendar.</p>"""
 
 
 def render_section(rows, filename, heading, extent, page_starts, changes, *,
@@ -366,7 +367,7 @@ def main():
 </ol>
 </nav>
 <details class="os-edition"><summary>About this edition</summary>
-<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition. The current edition covers Meiri’s explanation of the tractate, the history through the compilation of the Mishnah, all six orders of the Mishnah Tannaim catalogue, and Zeraim through Kodashim in the Baraitot catalogue.</p>
+<p>The base witness is the Berkeley copy of <i>Beit ha-Beḥirah</i>, edited by S. G. Stern (Vienna, 1854). The Harvard copy is of the same edition, and the text is also available on <a href="{escape(ALHATORAH)}">AlHaTorah</a> as a comparison witness. The current edition covers Meiri’s explanation of the tractate, the history through the compilation of the Mishnah, all six orders of the Mishnah Tannaim catalogue, and Zeraim through Kodashim in the Baraitot catalogue.</p>
 {BYLINES}
 <p><a href="wikisource-changes.csv">Changes to the Wikisource transcription (CSV)</a></p>
 </details>

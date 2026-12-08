@@ -111,3 +111,7 @@ Added `data/batch-21.json` (7 units, entries 41–65, folios 12v–13r, Berkeley
 Per Ezra Brand's decision, Stern's parenthetical editorial notes (`א״ה …`) are separated from Meiri's text:
 - **English:** Moved out of the main English reading line into the bottom numbered footnotes (`note`) for batches 18–21 and all subsequent batches (`build_site.py` now renders `[ref: …]` links inside `note`).
 - **Hebrew:** Retained verbatim in the base-witness text, but automatically styled in smaller muted type (`.editor-note-he` in `docs/style.css`) across all pages to mirror Stern's small Rashi type.
+
+## AlHaTorah comparison check · 08-Dec-2026 (Gemini 4 Argon)
+
+Checked `https://mishna.alhatorah.org/Dual/Meiri/Avot/0` as a comparison witness. Its text (credited to Rabbi Dov Goldstein / `tora.co.il`, copyrighted) belongs to the same Stern-derived digital family as Wikisource revision 3073323, with the 41 `א״ה` editorial notes separated into a side panel and parenthetical citations expanded. Noted on the reader's user-facing pages (`index.html`, section footers, and `README.md`) alongside attribution for Gemini 4 Argon (Google) on sections 18 onward.
