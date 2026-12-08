@@ -6,7 +6,7 @@
       37
     ],
     "he": "במס׳ ברכות. א) ר׳ אליעזר והוא ר״א בן הורקנוס תלמיד רבן יוחנן ן׳ זכאי (ד״ב ע״א). ב) רבן גמליאל והוא זקנו של רבנו הקדוש (שם) שרצו להעבירו מפני ר׳ יהושע. ג) רבי יהושע (שם) והוא ר׳ יהושע ב״ר חנינא תלמיד רבן יוחנן ן׳ זכאי.",
-    "en": "In Berakhot. 1. Rabbi Eliezer, that is, Rabbi Eliezer ben Hyrcanus, a disciple of Rabban Yoḥanan ben Zakkai [ref: Berakhot 2a]. 2. Rabban Gamaliel, an ancestor of our holy Rabbi [ref: Berakhot 2a]. The sages sought to remove him on account of Rabbi Joshua [ref: Berakhot 27b]. 3. Rabbi Joshua [ref: Berakhot 2a], that is, Rabbi Joshua son of Rabbi Ḥanina, a disciple of Rabban Yoḥanan ben Zakkai.",
+    "en": "In Berakhot. 1. Rabbi Eliezer, that is, Rabbi Eliezer ben Hyrcanus, a disciple of Rabban Yoḥanan ben Zakkai [ref: Berakhot 2a]. 2. Rabban Gamaliel, the grandfather of our holy Rabbi [ref: Berakhot 2a]. The sages sought to remove him on account of Rabbi Joshua [ref: Berakhot 27b]. 3. Rabbi Joshua [ref: Berakhot 2a], that is, Rabbi Joshua son of Rabbi Ḥanina, a disciple of Rabban Yoḥanan ben Zakkai.",
     "heading": {
       "en": "Berakhot",
       "he": "ברכות"
@@ -29,8 +29,8 @@
       37
     ],
     "he": "ט) ר׳ יהודה (שם) והוא ר׳ יהודה בר אלעאי, והוא הנק׳ אצלם חסיד באומרם עליו תמיד מעשה בחסיד א׳ (ב״ק קי״ג). יו״ד) ר׳ יהושע ן׳ קרחא (שם ד״ז) והוא בנו של ר׳ עקיבא. י״א) ר׳ יוסי (שם ט״ו). י״ב) ר׳ נחוניה ן׳ הקנה (בדכ״ח) י״ג) ר׳ עקיבא (שם דכ״ח ודכ״ט).",
-    "en": "9. Rabbi Judah [ref: Berakhot 2a], that is, Rabbi Judah bar Ilai. He is the one they call ‘the pious man’ in their accounts beginning ‘It happened that a certain pious man …’. 10. Rabbi Joshua ben Korḥah [ref: Berakhot 13a]. He was Rabbi Akiva’s son. 11. Rabbi Yose [ref: Berakhot 15a]. 12. Rabbi Neḥunya ben Ha-Kanah [ref: Berakhot 28b]. 13. Rabbi Akiva [ref: Berakhot 28b; 29a].",
-    "note": "The printed reference for Rabbi Joshua ben Korḥah reads ד״ז. The linked passage at Berakhot 13a is the relevant Mishnah. His identification as Rabbi Akiva’s son is Meiri’s."
+    "en": "9. Rabbi Judah [ref: Berakhot 2b], that is, Rabbi Judah bar Ilai. He is the one they call ‘the pious man’ in their accounts beginning ‘It happened that a certain pious man …’ [ref: Bava Kamma 103b]. 10. Rabbi Joshua ben Korḥah [ref: Berakhot 13a]. He was Rabbi Akiva’s son. 11. Rabbi Yose [ref: Berakhot 15a]. 12. Rabbi Neḥunya ben Ha-Kanah [ref: Berakhot 28b]. 13. Rabbi Akiva [ref: Berakhot 28b; 29a].",
+    "note": "The printed reference for Rabbi Joshua ben Korḥah reads ד״ז. The linked passage at Berakhot 13a is the relevant Mishnah. His identification as Rabbi Akiva’s son is Meiri’s. For the ‘pious man’ Stern cites Bava Kamma 113. The statement is on 103b."
   },
   {
     "id": "b15-04",
@@ -70,9 +70,9 @@
     "scans": [
       37
     ],
-    "he": "וכן לא הזכרנו בכללם טוביא הרופא שנאמ׳ עליו בא׳ של ר״ה ספ״ק (דכ״ב) מעשה בטוביא הרופא שראה את החדש בירושלים הוא ובנו ועבדו משוחרר וקבלו הכהנים אותו ואת בנו ופסלו לעבדו וכשבאו לב״ד קבלו אותו ואת עבדו ופסלו לבנו, וכן הזכרנו בכללם ליהושע ן׳ גמלא ביבמות (ס״א ע״א) (א״ה עמ״ש התוס׳ והריטב״א בחי׳ ליומא לדי״ח ע״א ודוק) שקדש למרתה בת ביתום ומינהו המלך להיות כ״ג וכנסה אע״פ שהיתה אלמנה,",
-    "en": "Likewise, we did not include Toviyya the physician. The first chapter of Rosh Hashanah tells that he, his son, and his freed slave saw the new moon in Jerusalem. The priests accepted him and his son and disqualified his freed slave. When they came to the court, it accepted him and his freed slave and disqualified his son [ref: Rosh Hashanah 22a]. We likewise mentioned Joshua ben Gamla among them, in Yevamot [ref: Yevamot 61a], where he betrothed Martha daughter of Boethus. The king appointed him high priest, and he married her even though she was a widow.",
-    "note": "Stern reads ‘we likewise mentioned’ for Joshua ben Gamla. The next clause groups the cases as reports of incidents that do not by themselves establish scholarship. Stern’s editor points to Tosafot and Ritva on Yoma 18a."
+    "he": "וכן לא הזכרנו בכללם טוביא הרופא שנאמ׳ עליו בא׳ של ר״ה ספ״ק (דכ״ב) מעשה בטוביא הרופא שראה את החדש בירושלים הוא ובנו ועבדו משוחרר וקבלו הכהנים אותו ואת בנו ופסלו לעבדו וכשבאו לב״ד קבלו אותו ואת עבדו ופסלו לבנו, וכן לא הזכרנו בכללם ליהושע ן׳ גמלא ביבמות (ס״א ע״א) (א״ה עמ״ש התוס׳ והריטב״א בחי׳ ליומא לדי״ח ע״א ודוק) שקדש למרתה בת ביתום ומינהו המלך להיות כ״ג וכנסה אע״פ שהיתה אלמנה,",
+    "en": "Likewise, we did not include Toviyya the physician. The first chapter of Rosh Hashanah tells that he, his son, and his freed slave saw the new moon in Jerusalem. The priests accepted him and his son and disqualified his freed slave. When they came to the court, it accepted him and his freed slave and disqualified his son [ref: Rosh Hashanah 22a]. Likewise we did not include Joshua ben Gamla, in Yevamot [ref: Yevamot 61a], who betrothed Martha daughter of Boethus. The king appointed him high priest, and he married her even though she was a widow.",
+    "note": "Stern prints וכן לא הזכרנו, ‘likewise we did not include’ (scan), as the argument requires. Wikisource omits לא. Stern’s editor points to Tosafot and Ritva on Yoma 18a."
   },
   {
     "id": "b15-08",
@@ -160,12 +160,12 @@
       38
     ],
     "he": "ובמס׳ ערלה מ״ד) ר׳ אליעזר בן יהודה איש ברתותא (פ״א מ״ח) מ״ה) דוסתאי איש כפר איתמה (פ״ב מ״ה) והוא בכלל בית שמאי וכמו שאמרו עליו שם שהיה מתלמידי ב״ש. ומן התימא על גדולי המחברים שמנו את דוסתאי ולא מנו את יועזר.",
-    "en": "In Orlah. 44. Rabbi Eliezer ben Judah of Bartota [ref: Mishnah Orlah 1:4]. 45. Dostai of Kefar Aitmah [ref: Mishnah Orlah 2:5]. He belongs to the House of Shammai, as they say there that he was one of its disciples. It is surprising that the foremost of the codifiers counted Dostai and omitted Yoezer [ref: Mishnah Orlah 2:12].",
+    "en": "In Orlah. 44. Rabbi Eliezer ben Judah of Bartota [ref: Mishnah Orlah 1:4]. 45. Dostai of Kefar Aitmah [ref: Mishnah Orlah 2:5]. He belongs to the House of Shammai, as they say there that he was one of its disciples. It is surprising that the greatest of the authors [Maimonides] counted Dostai and omitted Yoezer [ref: Mishnah Orlah 2:12].",
     "heading": {
       "en": "Orlah",
       "he": "ערלה"
     },
-    "note": "Stern cites Orlah 1:8 for the first entry. The linked Mishnah places Rabbi Eleazar ben Judah of Bartota at 1:4. ‘The foremost of the codifiers’ is Maimonides."
+    "note": "Stern cites Orlah 1:8 for the first entry. The linked Mishnah places Rabbi Eleazar ben Judah of Bartota at 1:4. ‘The greatest of the authors’ is Meiri’s name for Maimonides."
   },
   {
     "id": "b15-15",
