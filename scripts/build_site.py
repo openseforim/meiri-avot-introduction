@@ -113,6 +113,7 @@ def write_page(filename, title, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
+<link rel="stylesheet" href="/assets/reader.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="/assets/os.css">
 <script defer src="/assets/os.js"></script>
