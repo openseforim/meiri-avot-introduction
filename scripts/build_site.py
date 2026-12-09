@@ -6,7 +6,6 @@ sys.stdout.reconfigure(encoding="utf-8")
 import html
 import json
 import re
-import subprocess
 from pathlib import Path
 from shutil import copyfile
 from urllib.parse import quote
@@ -14,6 +13,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 SHARED = ROOT.parent / "openseforim-site"
+sys.path.insert(0, str(SHARED / "tools"))
+import oslib  # noqa: E402  (the shared build library: openseforim-site/tools/oslib.py)
 SCANS = ROOT.parent / "openseforim-scans" / "scans" / ROOT.name / "berkeley-1854"
 SLUG = "meiri-avot-introduction"
 TITLE = "Menaḥem ha-Meiri’s Introduction to Avot"
@@ -593,8 +594,8 @@ def main():
         "repo": f"https://github.com/openseforim/{SLUG}",
         "licence": {"name": "CC BY-SA 4.0", "url": LICENSE},
     }
-    (DOCS / "work.json").write_text(json.dumps(work, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    subprocess.run([sys.executable, str(SHARED / "tools" / "postbuild.py"), SLUG, str(DOCS)], check=True)
+    oslib.work_json(DOCS, work)
+    oslib.postbuild(SLUG, DOCS)
     # The first section was published as pilot.html on 08-Dec-2026; keep that address working.
     (DOCS / "pilot.html").write_text(
         '<!doctype html><meta charset="utf-8"><title>The opening section</title>'
