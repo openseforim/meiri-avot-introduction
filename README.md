@@ -1,11 +1,14 @@
 # Introduction to Avot
 
-The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared
-build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` and `docs/work.json` are not
-committed. To preview locally: `py -3.13 scripts/build_site.py` (needs the kit:
-`py -3.13 -m pip install -e ../openseforim-kit`).
-
 Menaḥem ha-Meiri’s historical introduction to *Beit ha-Beḥirah* on *Avot*, also known as *Seder ha-Kabbalah*, in Hebrew and English.
+
+<!-- top block: made by openseforim-kit/scripts/readme_top_block.py; edit work.json, not these lines -->
+**[Read it at openseforim.org/meiri-avot-introduction](https://openseforim.org/meiri-avot-introduction/)**
+
+- **Status:** Complete · all 36 pages (ff. 1r–18v), through the Rabbanim and colophon
+- **Cite:** Menaḥem ha-Meiri, Introduction to Avot, Open Seforim, ed. Ezra Brand, <https://openseforim.org/meiri-avot-introduction/>.
+- **Found a mistake?** [Open an issue](https://github.com/openseforim/meiri-avot-introduction/issues) on this repository.
+<!-- end of top block -->
 
 | Status | Extent |
 | --- | --- |
@@ -42,3 +45,10 @@ The Hebrew starts from [Wikisource revision 3073323](https://he.wikisource.org/w
 The source units and Wikisource change logs are in the data folder. Batches 10–17 compare with the Wikisource page available on 08-Dec-2026. To build, run python 3.13 with scripts/build_site.py from the repository. The script uses the sibling openseforim-site checkout and pilot folio images in the sibling openseforim-scans repository. Run scripts/preview.py with Python 3.13 to preview the result.
 
 The Hebrew and English are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The page scans are marked public domain by HathiTrust.
+
+## For developers
+
+The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared
+build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` and `docs/work.json` are not
+committed. To preview locally: `py -3.13 scripts/build_site.py` (needs the kit:
+`py -3.13 -m pip install -e ../openseforim-kit`).
