@@ -338,7 +338,12 @@ def main():
     (DOCS / "scans").mkdir(parents=True, exist_ok=True)
     for number in scan_numbers:
         name = f"seq-{number:03}.png"
-        copyfile(SCANS / name, DOCS / "scans" / name)
+        target = DOCS / "scans" / name
+        if (SCANS / name).exists():
+            copyfile(SCANS / name, target)
+        elif not target.exists():
+            # CI has no scan folder; the copies in docs/scans are in git.
+            raise FileNotFoundError(f"Missing scan {name}: not in {SCANS} or docs/scans")
     copyfile(data / "wikimedia-changes.csv", DOCS / "wikisource-changes.csv")
     copyfile(data / "batch-02-wikisource-changes.csv", DOCS / "batch-02-wikisource-changes.csv")
     copyfile(data / "batch-03-wikisource-changes.csv", DOCS / "batch-03-wikisource-changes.csv")
