@@ -12,9 +12,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-SHARED = ROOT.parent / "openseforim-site"
-sys.path.insert(0, str(SHARED / "tools"))
-import oslib  # noqa: E402  (the shared build library: openseforim-site/tools/oslib.py)
+from oskit import oslib  # noqa: E402  # the shared build kit (openseforim/kit, module oskit.oslib)
 SCANS = ROOT.parent / "openseforim-scans" / "scans" / ROOT.name / "berkeley-1854"
 SLUG = "meiri-avot-introduction"
 TITLE = "Menaḥem ha-Meiri’s Introduction to Avot"
