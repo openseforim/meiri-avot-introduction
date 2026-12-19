@@ -2,7 +2,7 @@
   "title": "Menaḥem ha-Meiri, Introduction to Avot: reading edition with English translation",
   "upload_type": "publication",
   "publication_type": "book",
-  "description": "<p>Meiri’s account of the transmission of rabbinic learning, with a close English translation.</p><p>Wikisource Hebrew collated against the Berkeley scan, with aligned English and source notes.</p><p>Read online: <a href=\"https://openseforim.org/meiri-avot-introduction/\">https://openseforim.org/meiri-avot-introduction/</a></p>",
+  "description": "<p>Meiri’s account of the transmission of rabbinic learning, with a close English translation.</p><p>Wikisource Hebrew collated against the Berkeley scan, with aligned English and source notes.</p><p>Language: Hebrew text with an English translation (ISO 639-3: heb, eng).</p><p>Read online: <a href=\"https://openseforim.org/meiri-avot-introduction/\">https://openseforim.org/meiri-avot-introduction/</a></p>",
   "creators": [
     {
       "name": "Brand, Ezra"
@@ -15,7 +15,12 @@
     "Hebrew",
     "digital humanities",
     "translation",
-    "digital edition"
+    "digital edition",
+    "Menahem ha-Meiri",
+    "Pirkei Avot",
+    "chain of tradition",
+    "Provence",
+    "medieval rabbinic literature"
   ],
   "language": "eng",
   "related_identifiers": [
