@@ -595,6 +595,7 @@ def main():
         "cite": "Menaḥem ha-Meiri, Introduction to Avot, Open Seforim, ed. Ezra Brand",
         "url": f"https://openseforim.org/{SLUG}/",
         "repo": f"https://github.com/openseforim/{SLUG}",
+        "doi": "10.5281/zenodo.25419464",
         "licence": {"name": "CC BY-SA 4.0", "url": LICENSE},
     }
     oslib.work_json(DOCS, work)
