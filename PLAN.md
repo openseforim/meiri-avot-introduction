@@ -156,3 +156,10 @@ Added `data/batch-26.json` (10 units, folios 16v–18v, Berkeley seqs 50–54), 
 - **Collation:** Collated against Harvard PDF seq 50 and Berkeley `seq-050.png`–`seq-054.png` (Harvard PDF ends mid-section before seq 51, per `SOURCES.md`). Preserved Stern's `אביותום`, `מאוסר (מעושה)`, `בסימן של אותה שנה`, `תתפ״ג`, `מרגטינבור״ק`, `אדוני רבי מו״הר` (without Wikisource's `סיני ועוקר הרים`), and `(החמישי) [הששי]` in the colophon.
 - **References checked:** Exodus 33:11, Isaiah 11:9, Psalms 144:14, Proverbs 30:29, Genesis 9:19, Jeremiah 3:14, Job 11:9, Proverbs 8:9, Job 28:11, Psalms 48:3, Joshua 10:13, Song of Songs 2:8, Ezekiel 17:8, Isaiah 59:20, Zechariah 3:7.
 - **Wikisource diff:** Generated `data/batch-26-wikisource-changes.csv` via `scripts/make_wikisource_changes.py`.
+
+## Reader corrections · 24-Dec-2026 (Claude)
+
+Two slips in the English, reported by a reader. Both Hebrew readings were confirmed on the Berkeley scan.
+
+- **b23-09** (f. 14v, seq 46): תריסר is "twelve facets" (was "thirteen", the number in the Gemara, Nedarim 41a). The English follows the print and a new note gives the parallel.
+- **b26-10** (f. 17r, seq 51): the English now has או רבו ("or most of it") and the second מהם, which starts a new item in the list ("and from some, works on the Talmud itself …").
